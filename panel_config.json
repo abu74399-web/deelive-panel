@@ -1,17 +1,4 @@
 {
-  "security_enabled": true,
-  "chat_filter_enabled": true,
-  "enforce_rules_gate": false,
-  "auto_send_streamer_card": false,
-  "security_punishment": "strip_roles",
-  "mute_minutes": 30,
-  "target_tag": "dee",
-  "ticket_stage_hours": 24,
-  "banner_image_url": "",
-  "accounts_banner_url": "",
-  "streamer_card_image_url": "",
-  "ticket_panel_banner_url": "",
-  "ticket_open_banner_url": "",
   "custom_panels": [
     {
       "id": "accounts_panel",
@@ -27,6 +14,28 @@
         }
       ],
       "updated_at": 1734650000000
+    },
+    {
+      "id": "panel_1797722550971",
+      "title": "تست",
+      "channel_id": "1575951198727442675",
+      "image_url": "",
+      "text": "",
+      "buttons": [],
+      "updated_at": 1797722550972
     }
-  ]
+  ],
+  "security_enabled": true,
+  "chat_filter_enabled": true,
+  "enforce_rules_gate": false,
+  "auto_send_streamer_card": false,
+  "security_punishment": "strip_roles",
+  "mute_minutes": 30,
+  "target_tag": "dee",
+  "ticket_stage_hours": 24,
+  "banner_image_url": "",
+  "accounts_banner_url": "",
+  "streamer_card_image_url": "",
+  "ticket_panel_banner_url": "",
+  "ticket_open_banner_url": ""
 }
