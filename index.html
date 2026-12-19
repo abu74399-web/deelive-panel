@@ -97,16 +97,16 @@
     <header>
       <div class="brand">
         <h1>🎛️ deeLive Studio — لوحة التحكم الكاملة</h1>
-        <p>أي تعديل هنا يُحفظ مباشرة في البوت (panel_config.json) ويُطبّق فوراً</p>
+        <p>أي تعديل هنا يُحفظ مباشرة في <code>panel_config.json</code> على GitHub عبر Cloudflare Worker</p>
       </div>
-      <div id="connStatus" class="status-badge">غير متصل بالبوت</div>
+      <div id="connStatus" class="status-badge">غير متصل</div>
     </header>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="openTab('settingsTab', this)">⚙️ إعدادات البوت والحماية</button>
       <button class="tab-btn" onclick="openTab('imagesTab', this)">🖼️ الصور والبنرات</button>
       <button class="tab-btn" onclick="openTab('panelsTab', this)">🧩 منشئ اللوحات (مثل حساباتنا)</button>
-      <button class="tab-btn" onclick="openTab('apiTab', this)">🔌 الاتصال بالبوت</button>
+      <button class="tab-btn" onclick="openTab('apiTab', this)">🔌 تسجيل الدخول / الاتصال</button>
     </div>
 
     <section id="settingsTab" class="panel-section active">
@@ -132,8 +132,8 @@
           <div><label>مهلة خمول التذاكر (ساعة)</label><input type="number" id="ticket_stage_hours" min="1" value="24" /></div>
         </div>
         <div class="btn-row">
-          <button class="btn btn-primary" onclick="saveConfigToBot()">💾 حفظ الإعدادات في البوت</button>
-          <button class="btn btn-secondary" onclick="loadConfigFromBot()">🔄 تحديث من البوت</button>
+          <button class="btn btn-primary" onclick="saveConfigToGitHub()">💾 حفظ الإعدادات</button>
+          <button class="btn btn-secondary" onclick="loadConfigFromGitHub()">🔄 تحديث البيانات</button>
         </div>
       </div>
     </section>
@@ -169,7 +169,7 @@
           </div>
         </div>
         <div class="btn-row">
-          <button class="btn btn-primary" onclick="saveConfigToBot()">💾 حفظ الصور في البوت</button>
+          <button class="btn btn-primary" onclick="saveConfigToGitHub()">💾 حفظ الصور</button>
         </div>
       </div>
     </section>
@@ -194,26 +194,33 @@
           <button class="btn btn-secondary" style="margin-top: 8px;" onclick="addButtonRow()">➕ إضافة زر رابط</button>
         </div>
         <div class="btn-row">
-          <button class="btn btn-success" onclick="saveAndPublishPanel()">🚀 حفظ ونشر في الروم</button>
+          <button class="btn btn-success" onclick="saveAndQueuePanel()">💾 حفظ اللوحة في الإعدادات</button>
           <button class="btn btn-secondary" onclick="resetPanelForm()">🧹 مسح النموذج</button>
         </div>
       </div>
 
       <div class="card">
-        <h2>📚 اللوحات المحفوظة في البوت</h2>
+        <h2>📚 اللوحات المحفوظة</h2>
         <div id="savedPanelsList"><p style="color: var(--muted);">لا توجد لوحات محفوظة بعد.</p></div>
       </div>
     </section>
 
     <section id="apiTab" class="panel-section">
       <div class="card">
-        <h2>🔌 إعدادات الاتصال بالبوت</h2>
+        <h2>🔌 الاتصال بـ Cloudflare Worker</h2>
         <div class="grid">
-          <div><label>رابط الـ API (HTTPS)</label><input type="url" id="apiBaseUrl" placeholder="https://your-tunnel.trycloudflare.com" /></div>
-          <div><label>كلمة المرور (DASHBOARD_PASSWORD)</label><input type="password" id="apiKey" /></div>
+          <div>
+            <label>رابط الـ Worker</label>
+            <input type="url" id="workerUrl" value="https://deelive-panel-api.abu74399.workers.dev" />
+          </div>
+          <div>
+            <label>كلمة المرور (PANEL_PASSWORD)</label>
+            <input type="password" id="panelKey" placeholder="أدخل كلمة المرور" autocomplete="off" />
+          </div>
         </div>
         <div class="btn-row">
-          <button class="btn btn-primary" onclick="saveApiSettings()">✅ حفظ الاتصال وجلب البيانات</button>
+          <button class="btn btn-primary" onclick="connectWorker()">✅ دخول وجلب الإعدادات</button>
+          <button class="btn btn-danger" onclick="logoutWorker()">🚪 تسجيل الخروج</button>
         </div>
       </div>
     </section>
@@ -222,8 +229,9 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const LS_API_URL = "deelive_api_url";
-    const LS_API_KEY = "deelive_api_key";
+    const DEFAULT_WORKER_URL = "https://deelive-panel-api.abu74399.workers.dev";
+    const SS_WORKER_URL = "deelive_worker_url";
+    const SS_PANEL_KEY = "deelive_panel_key";
     let currentConfig = { custom_panels: [] };
 
     function showToast(msg, isError = false) {
@@ -248,10 +256,18 @@
       box.innerHTML = `<img src="${val}" alt="preview" onerror="this.parentElement.innerHTML='تعذر تحميل الصورة'" />`;
     }
 
-    function getApiCreds() {
+    function decodeBase64Utf8(b64) {
+      const clean = (b64 || "").replace(/\n/g, "");
+      const bin = atob(clean);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function getCreds() {
       return {
-        url: (localStorage.getItem(LS_API_URL) || "").replace(/\/+$/, ""),
-        key: localStorage.getItem(LS_API_KEY) || ""
+        url: (sessionStorage.getItem(SS_WORKER_URL) || DEFAULT_WORKER_URL).replace(/\/+$/, ""),
+        key: sessionStorage.getItem(SS_PANEL_KEY) || ""
       };
     }
 
@@ -261,10 +277,20 @@
       el.classList.toggle("online", online);
     }
 
-    function saveApiSettings() {
-      localStorage.setItem(LS_API_URL, document.getElementById("apiBaseUrl").value.trim().replace(/\/+$/, ""));
-      localStorage.setItem(LS_API_KEY, document.getElementById("apiKey").value.trim());
-      loadConfigFromBot();
+    function connectWorker() {
+      const url = document.getElementById("workerUrl").value.trim().replace(/\/+$/, "") || DEFAULT_WORKER_URL;
+      const key = document.getElementById("panelKey").value.trim();
+      if (!key) { showToast("أدخل PANEL_PASSWORD أولاً", true); return; }
+      sessionStorage.setItem(SS_WORKER_URL, url);
+      sessionStorage.setItem(SS_PANEL_KEY, key);
+      loadConfigFromGitHub();
+    }
+
+    function logoutWorker() {
+      sessionStorage.removeItem(SS_PANEL_KEY);
+      document.getElementById("panelKey").value = "";
+      setConnStatus(false, "تم تسجيل الخروج");
+      showToast("تم مسح كلمة المرور من الجلسة");
     }
 
     function fillFormFromConfig(cfg) {
@@ -311,35 +337,44 @@
       };
     }
 
-    async function loadConfigFromBot() {
-      const { url } = getApiCreds();
-      if (!url) { setConnStatus(false, "أدخل رابط API في تبويب الاتصال"); return; }
-      try {
-        const res = await fetch(`${url}/api/config`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        fillFormFromConfig(data);
-        setConnStatus(true, "متصل بالبوت ✅");
-        showToast("تم جلب الإعدادات من البوت");
-      } catch (err) {
-        setConnStatus(false, "فشل الاتصال بالبوت");
-        showToast("تعذر الاتصال: " + err.message, true);
+    async function loadConfigFromGitHub() {
+      const { url, key } = getCreds();
+      if (!key) {
+        setConnStatus(false, "أدخل كلمة المرور في تبويب الاتصال");
+        openTab("apiTab", document.querySelectorAll(".tab-btn")[3]);
+        return;
       }
-    }
-
-    async function saveConfigToBot() {
-      const { url, key } = getApiCreds();
-      if (!url || !key) { showToast("أدخل رابط API وكلمة المرور أولاً", true); return; }
       try {
-        const res = await fetch(`${url}/api/config`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "X-Dashboard-Key": key },
-          body: JSON.stringify(collectConfigFromForm())
+        const res = await fetch(url, {
+          method: "GET",
+          headers: { "X-Panel-Key": key }
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-        fillFormFromConfig(data.config);
-        showToast("✅ تم الحفظ في البوت بشكل دائم");
+        const parsed = JSON.parse(decodeBase64Utf8(data.content));
+        fillFormFromConfig(parsed);
+        setConnStatus(true, "متصل عبر Cloudflare Worker ✅");
+        showToast("تم جلب panel_config.json بنجاح");
+      } catch (err) {
+        setConnStatus(false, "فشل الاتصال");
+        showToast("تعذر الجلب: " + err.message, true);
+      }
+    }
+
+    async function saveConfigToGitHub(overrideCfg = null) {
+      const { url, key } = getCreds();
+      if (!key) { showToast("أدخل PANEL_PASSWORD في تبويب الاتصال أولاً", true); return; }
+      const cfg = overrideCfg || collectConfigFromForm();
+      try {
+        const res = await fetch(url, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json", "X-Panel-Key": key },
+          body: JSON.stringify({ config: cfg })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        fillFormFromConfig(cfg);
+        showToast("✅ تم الحفظ في GitHub! Commit: " + (data.commit?.sha || "").slice(0, 7));
       } catch (err) {
         showToast("فشل الحفظ: " + err.message, true);
       }
@@ -397,26 +432,12 @@
     }
 
     async function deleteSavedPanel(id) {
-      const { url, key } = getApiCreds();
-      if (!url || !key) { showToast("أدخل رابط API وكلمة المرور أولاً", true); return; }
-      try {
-        const res = await fetch(`${url}/api/panels/delete`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "X-Dashboard-Key": key },
-          body: JSON.stringify({ id })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-        fillFormFromConfig(data.config);
-        showToast("تم حذف اللوحة من الحفظ");
-      } catch (err) {
-        showToast("فشل الحذف: " + err.message, true);
-      }
+      const cfg = collectConfigFromForm();
+      cfg.custom_panels = (cfg.custom_panels || []).filter(x => x.id !== id);
+      await saveConfigToGitHub(cfg);
     }
 
-    async function saveAndPublishPanel() {
-      const { url, key } = getApiCreds();
-      if (!url || !key) { showToast("أدخل رابط API وكلمة المرور أولاً", true); return; }
+    async function saveAndQueuePanel() {
       const buttons = Array.from(document.querySelectorAll("#buttonsContainer .link-item")).map(r => ({
         label: r.querySelector(".b-label").value.trim(),
         url: r.querySelector(".b-url").value.trim(),
@@ -429,29 +450,24 @@
         channel_id: document.getElementById("cp_channel_id").value.trim(),
         image_url: document.getElementById("cp_image_url").value.trim(),
         text: document.getElementById("cp_text").value.trim(),
-        buttons
+        buttons,
+        updated_at: Date.now()
       };
       if (!panelPayload.channel_id) { showToast("أدخل آيدي الروم", true); return; }
 
-      try {
-        const res = await fetch(`${url}/api/panels/publish`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "X-Dashboard-Key": key },
-          body: JSON.stringify(panelPayload)
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-        if (data.config) fillFormFromConfig(data.config);
-        showToast("✅ تم حفظ اللوحة ونشرها في الروم");
-      } catch (err) {
-        showToast("فشل النشر: " + err.message, true);
-      }
+      const cfg = collectConfigFromForm();
+      const panels = Array.isArray(cfg.custom_panels) ? [...cfg.custom_panels] : [];
+      const idx = panels.findIndex(x => x.id === panelPayload.id);
+      if (idx >= 0) panels[idx] = panelPayload;
+      else panels.push(panelPayload);
+      cfg.custom_panels = panels;
+
+      await saveConfigToGitHub(cfg);
     }
 
-    document.getElementById("apiBaseUrl").value = localStorage.getItem(LS_API_URL) || "";
-    document.getElementById("apiKey").value = localStorage.getItem(LS_API_KEY) || "";
+    document.getElementById("workerUrl").value = sessionStorage.getItem(SS_WORKER_URL) || DEFAULT_WORKER_URL;
     addButtonRow();
-    if (localStorage.getItem(LS_API_URL)) loadConfigFromBot();
+    if (sessionStorage.getItem(SS_PANEL_KEY)) loadConfigFromGitHub();
   </script>
 </body>
 </html>
