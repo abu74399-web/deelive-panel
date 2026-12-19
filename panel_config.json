@@ -14,15 +14,6 @@
         }
       ],
       "updated_at": 1734650000000
-    },
-    {
-      "id": "panel_1797722550971",
-      "title": "تست",
-      "channel_id": "1575951198727442675",
-      "image_url": "",
-      "text": "",
-      "buttons": [],
-      "updated_at": 1797722550972
     }
   ],
   "security_enabled": true,
