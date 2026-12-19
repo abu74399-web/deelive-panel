@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحكم deeLive Studio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Tajawal & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            deeNavy: '#001f3f',
+            deeNavyLight: '#002b57',
+            deeDark: '#111111',
+            deeCard: '#161b22',
+            deeBlue: '#0074D9',
+            deeBlueHover: '#0063b8',
+            deeSilver: '#AAAAAA',
+          },
+          fontFamily: {
+            sans: ['Tajawal', 'Inter', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #111111;
+      color: #f3f4f6;
+      font-family: 'Tajawal', 'Inter', sans-serif;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #111111;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #00356b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0074D9;
+    }
+    .toggle-checkbox:checked {
+      right: 0;
+      border-color: #0074D9;
+    }
+    .toggle-checkbox:checked + .toggle-label {
+      background-color: #0074D9;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row bg-deeDark text-gray-100 overflow-x-hidden">
+
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden flex items-center justify-between bg-deeNavy border-b border-deeBlue/30 px-4 py-3 sticky top-0 z-40">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-deeBlue flex items-center justify-center font-bold text-white shadow-lg shadow-deeBlue/30">
+        dL
+      </div>
+      <div>
+        <h1 class="text-base font-extrabold tracking-wide text-white">deeLive Studio</h1>
+        <p class="text-[11px] text-deeSilver">لوحة تحكم البوت</p>
+      </div>
+    </div>
+    <button id="mobileMenuBtn" class="p-2 rounded-lg bg-deeNavyLight text-white hover:bg-deeBlue transition" aria-label="القائمة">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="fixed inset-y-0 right-0 z-50 w-72 bg-gradient-to-b from-deeNavy via-[#001730] to-deeDark border-l border-deeBlue/20 transform translate-x-full lg:translate-x-0 lg:static lg:flex lg:flex-col transition-transform duration-300 ease-in-out flex-shrink-0">
+    <!-- Brand -->
+    <div class="hidden lg:flex items-center gap-3 px-6 py-6 border-b border-white/10">
+      <div class="w-11 h-11 rounded-2xl bg-deeBlue flex items-center justify-center font-extrabold text-xl text-white shadow-lg shadow-deeBlue/40">
+        dL
+      </div>
+      <div>
+        <h1 class="text-lg font-extrabold text-white tracking-wide">deeLive Studio</h1>
+        <p class="text-xs text-deeSilver">لوحة تحكم الصلاحيات والإعدادات</p>
+      </div>
+    </div>
+
+    <!-- Mobile Close -->
+    <div class="flex lg:hidden items-center justify-between px-5 py-4 border-b border-white/10">
+      <span class="font-bold text-white">أقسام اللوحة</span>
+      <button id="closeSidebarBtn" class="p-2 rounded-lg bg-white/10 text-gray-200 hover:bg-white/20">✕</button>
+    </div>
+
+    <!-- Nav Links -->
+    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1.5" id="navMenu">
+      <button data-tab="overview" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition bg-deeBlue text-white shadow-md shadow-deeBlue/30">
+        <span>🏠</span>
+        <span>نظرة عامة</span>
+      </button>
+      <button data-tab="security" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition text-gray-300 hover:bg-white/5 hover:text-white">
+        <span>🛡️</span>
+        <span>الحماية (Anti-Nuke)</span>
+      </button>
+      <button data-tab="filter" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition text-gray-300 hover:bg-white/5 hover:text-white">
+        <span>🔇</span>
+        <span>فلتر الشات</span>
+      </button>
+      <button data-tab="rules" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition text-gray-300 hover:bg-white/5 hover:text-white">
+        <span>📜</span>
+        <span>القوانين وبوابة الدخول</span>
+      </button>
+      <button data-tab="streamer" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition text-gray-300 hover:bg-white/5 hover:text-white">
+        <span>🎬</span>
+        <span>الستريمر وحساباتنا</span>
+      </button>
+      <button data-tab="tickets" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition text-gray-300 hover:bg-white/5 hover:text-white">
+        <span>🎫</span>
+        <span>نظام التذاكر</span>
+      </button>
+      <button data-tab="permissions" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition text-gray-300 hover:bg-white/5 hover:text-white">
+        <span>🔑</span>
+        <span>إدارة الصلاحيات</span>
+      </button>
+      <button data-tab="export" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition text-gray-300 hover:bg-white/5 hover:text-white">
+        <span>📦</span>
+        <span>تصدير panel_config.json</span>
+      </button>
+    </nav>
+
+    <!-- Bottom Quick Actions -->
+    <div class="p-4 border-t border-white/10 space-y-2">
+      <button onclick="downloadConfig()" class="w-full py-2.5 px-4 rounded-xl bg-deeBlue hover:bg-deeBlueHover text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-deeBlue/20">
+        <span>💾</span>
+        <span>تحميل panel_config.json</span>
+      </button>
+      <div class="text-center text-[11px] text-deeSilver">
+        متوافق مع <code class="text-deeBlue font-mono">bot_v2_fixed.py</code>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Sidebar Overlay on Mobile -->
+  <div id="sidebarOverlay" class="fixed inset-0 bg-black/60 z-40 hidden lg:hidden"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+
+    <!-- Top Status Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10">
+      <div>
+        <h2 id="pageTitle" class="text-2xl font-extrabold text-white">نظرة عامة</h2>
+        <p id="pageSubtitle" class="text-sm text-deeSilver mt-1">حالة البوتين والتحكم السريع في إعدادات سيرفر deeLive Studio.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          welcome_bot متصل
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          ticket_bot متصل
+        </span>
+      </div>
+    </div>
+
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="tab-content space-y-6">
+      <!-- Stat Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div class="bg-deeCard border border-white/10 rounded-2xl p-5 hover:border-deeBlue/50 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm text-deeSilver font-medium">حالة الحماية</span>
+            <span class="text-xl">🛡️</span>
+          </div>
+          <div id="statSecurity" class="text-xl font-extrabold text-emerald-400">مفعلة</div>
+          <p class="text-xs text-gray-400 mt-1">العقوبة: <span id="statPunishment" class="text-white font-semibold">سحب الرتب</span></p>
+        </div>
+
+        <div class="bg-deeCard border border-white/10 rounded-2xl p-5 hover:border-deeBlue/50 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm text-deeSilver font-medium">فلتر الشات</span>
+            <span class="text-xl">🔇</span>
+          </div>
+          <div id="statFilter" class="text-xl font-extrabold text-emerald-400">مفعل</div>
+          <p class="text-xs text-gray-400 mt-1">الميوت الأساسي: <span id="statMuteMins" class="text-white font-semibold">30</span> دقيقة</p>
+        </div>
+
+        <div class="bg-deeCard border border-white/10 rounded-2xl p-5 hover:border-deeBlue/50 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm text-deeSilver font-medium">التاق المستهدف</span>
+            <span class="text-xl">🏷️</span>
+          </div>
+          <div id="statTag" class="text-xl font-extrabold text-deeBlue font-mono">dee</div>
+          <p class="text-xs text-gray-400 mt-1">لتتبع الدعوات والانتماء</p>
+        </div>
+
+        <div class="bg-deeCard border border-white/10 rounded-2xl p-5 hover:border-deeBlue/50 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm text-deeSilver font-medium">مهلة التذاكر</span>
+            <span class="text-xl">⏳</span>
+          </div>
+          <div class="text-xl font-extrabold text-white"><span id="statTicketHours">24</span> ساعة</div>
+          <p class="text-xs text-gray-400 mt-1">حذف تلقائي بعد <span id="statTicketDeleteHours" class="text-amber-400 font-semibold">48</span> ساعة</p>
+        </div>
+      </div>
+
+      <!-- Quick Toggles -->
+      <div class="bg-deeCard border border-white/10 rounded-2xl p-6">
+        <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+          <span>⚡</span> تحكم سريع في الأنظمة
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="flex items-center justify-between p-4 rounded-xl bg-deeDark/70 border border-white/5 cursor-pointer hover:border-deeBlue/40 transition">
+            <div>
+              <div class="font-bold text-white">تفعيل الحماية (Anti-Nuke)</div>
+              <div class="text-xs text-deeSilver mt-0.5">حظر أو سحب رتب المخربين تلقائياً</div>
+            </div>
+            <input type="checkbox" id="quick_security_enabled" class="w-5 h-5 accent-deeBlue rounded cursor-pointer" onchange="syncFromQuick('security_enabled', this.checked)" />
+          </label>
+
+          <label class="flex items-center justify-between p-4 rounded-xl bg-deeDark/70 border border-white/5 cursor-pointer hover:border-deeBlue/40 transition">
+            <div>
+              <div class="font-bold text-white">تفعيل فلتر الشات</div>
+              <div class="text-xs text-deeSilver mt-0.5">حذف الكلمات المسيئة وتطبيق ميوت متصاعد</div>
+            </div>
+            <input type="checkbox" id="quick_chat_filter_enabled" class="w-5 h-5 accent-deeBlue rounded cursor-pointer" onchange="syncFromQuick('chat_filter_enabled', this.checked)" />
+          </label>
+
+          <label class="flex items-center justify-between p-4 rounded-xl bg-deeDark/70 border border-white/5 cursor-pointer hover:border-deeBlue/40 transition">
+            <div>
+              <div class="font-bold text-white">بوابة القوانين التلقائية</div>
+              <div class="text-xs text-deeSilver mt-0.5">إخفاء الرومات حتى يوافق العضو على القوانين</div>
+            </div>
+            <input type="checkbox" id="quick_enforce_rules_gate" class="w-5 h-5 accent-deeBlue rounded cursor-pointer" onchange="syncFromQuick('enforce_rules_gate', this.checked)" />
+          </label>
+
+          <label class="flex items-center justify-between p-4 rounded-xl bg-deeDark/70 border border-white/5 cursor-pointer hover:border-deeBlue/40 transition">
+            <div>
+              <div class="font-bold text-white">إرسال بطاقة الستريمر تلقائياً</div>
+              <div class="text-xs text-deeSilver mt-0.5">إرسال البطاقة فور تشغيل البوت</div>
+            </div>
+            <input type="checkbox" id="quick_auto_send_streamer_card" class="w-5 h-5 accent-deeBlue rounded cursor-pointer" onchange="syncFromQuick('auto_send_streamer_card', this.checked)" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Export CTA -->
+      <div class="bg-gradient-to-l from-deeNavy to-deeCard border border-deeBlue/30 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-lg font-bold text-white">هل انتهيت من تعديل الإعدادات؟</h3>
+          <p class="text-sm text-deeSilver mt-1">قم بتحميل ملف <code class="text-deeBlue font-mono">panel_config.json</code> وارفعه بجانب <code class="text-white font-mono">bot.py</code> في الاستضافة لتطبيق التعديلات فوراً.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="copyConfigJson()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold transition">
+            📋 نسخ JSON
+          </button>
+          <button onclick="downloadConfig()" class="px-5 py-2.5 rounded-xl bg-deeBlue hover:bg-deeBlueHover text-white text-sm font-bold transition shadow-lg shadow-deeBlue/30">
+            💾 تحميل الملف
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SECURITY -->
+    <section id="tab-security" class="tab-content hidden space-y-6">
+      <div class="bg-deeCard border border-white/10 rounded-2xl p-6 space-y-5">
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <div>
+            <h3 class="text-lg font-bold text-white">إعدادات الحماية (Anti-Nuke)</h3>
+            <p class="text-xs text-deeSilver mt-0.5">حماية السيرفر من الحذف المتكرر للرومات أو الرتب أو الطرد العشوائي.</p>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="security_enabled" class="w-5 h-5 accent-deeBlue" onchange="updateField('security_enabled', this.checked)" />
+            <span class="text-sm font-bold text-white">مفعلة</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-2">نوع العقوبة</label>
+            <select id="security_punishment" onchange="updateField('security_punishment', this.value)" class="w-full rounded-xl bg-deeDark border border-white/15 px-4 py-3 text-white focus:border-deeBlue focus:outline-none">
+              <option value="strip_roles">سحب الرتب (strip_roles)</option>
+              <option value="kick">طرد من السيرفر (kick)</option>
+              <option value="ban">حظر نهائي (ban)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-2">حد الإجراءات المسموح (SECURITY_ACTION_LIMIT)</label>
+            <input type="number" id="security_action_limit" min="1" max="50" onchange="updateExtra('security_action_limit', Number(this.value))" class="w-full rounded-xl bg-deeDark border border-white/15 px-4 py-3 text-white focus:border-deeBlue focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-2">النافذة الزمنية بالثواني (WINDOW_SECONDS)</label>
+            <input type="number" id="security_window_seconds" min="1" max="120" step="0.5" onchange="updateExtra('security_window_seconds', Number(this.value))" class="w-full rounded-xl bg-deeDark border border-white/15 px-4 py-3 text-white focus:border-deeBlue focus:outline-none" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CHAT FILTER -->
+    <section id="tab-filter" class="tab-content hidden space-y-6">
+      <div class="bg-deeCard border border-white/10 rounded-2xl p-6 space-y-5">
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <div>
+            <h3 class="text-lg font-bold text-white">فلتر الشات والكلمات الممنوعة</h3>
+            <p class="text-xs text-deeSilver mt-0.5">حذف الرسالة المخالفة وإرسال تنبيه خاص وتطبيق ميوت متصاعد عند التكرار.</p>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="chat_filter_enabled" class="w-5 h-5 accent-deeBlue" onchange="updateField('chat_filter_enabled', this.checked)" />
+            <span class="text-sm font-bold text-white">مفعل</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-2">مدة الميوت الأساسية (دقيقة)</label>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <button type="button" onclick="setMutePreset(10)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-deeBlue text-xs font-bold transition">10 د</button>
+              <button type="button" onclick="setMutePreset(30)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-deeBlue text-xs font-bold transition">30 د</button>
+              <button type="button" onclick="setMutePreset(60)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-deeBlue text-xs font-bold transition">60 د</button>
+              <button type="button" onclick="setMutePreset(180)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-deeBlue text-xs font-bold transition">180 د</button>
+            </div>
+            <input type="number" id="mute_minutes" min="1" max="40320" onchange="updateField('mute_minutes', Number(this.value))" class="w-full rounded-xl bg-deeDark border border-white/15 px-4 py-3 text-white focus:border-deeBlue focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-2">إضافة كلمة ممنوعة جديدة</label>
+            <div class="flex gap-2">
+              <input type="text" id="newBadWordInput" placeholder="اكتب الكلمة هنا..." class="flex-1 rounded-xl bg-deeDark border border-white/15 px-4 py-3 text-white focus:border-deeBlue focus:outline-none" />
+              <button type="button" onclick="addBadWord()" class="px-5 py-3 rounded-xl bg-deeBlue hover:bg-deeBlueHover text-white font-bold text-sm transition">
+                إضافة
+              </button>
+            </div>
+            <p class="text-xs text-deeSilver mt-2">القائمة تُحفظ ضمن التصدير وتُستخدم للمراجعة في <code class="font-mono text-white">BAD_WORDS</code>.</p>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold text-gray-200 mb-3">الكلمات الممنوعة الحالية (<span id="badWordsCount">0</span>)</h4>
+          <div id="badWordsList" class="flex flex-wrap gap-2 max-h-56 overflow-y-auto p-3 rounded-xl bg-deeDark/70 border border-white/5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: RULES & GATE -->
+    <section id="tab-rules" class="tab-content hidden space-y-6">
+      <div class="bg-deeCard border border-white/10 rounded-2xl p-6 space-y-5">
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <div>
+            <h3 class="text-lg font-bold text-white">القوانين وبوابة الدخول</h3>
+            <p class="text-xs text-deeSilver mt-0.5">إلزام الأعضاء الجدد بالموافقة على القوانين قبل رؤية باقي الرومات.</p>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="enforce_rules_gate" class="w-5 h-5 accent-deeBlue" onchange="updateField('enforce_rules_gate', this.checked)" />
+            <span class="text-sm font-bold text-white">تفعيل البوابة</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-2">آيدي روم القوانين (RULES_CHANNEL_ID)</label>
+            <input type="text" id="rules_channel_id" onchange="updateExtra('rules_channel_id', this.value)" class="w-full font-mono rounded-xl bg-deeDark border border-white/15 px-4 py-3 text-white focus:border-deeBlue focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-2">آيدي رتبة العضو (MEMBER_ROLE_ID)</label>
+            <input type="text" id="member_role_id" onchange="updateExtra('member_role_id', this.value)" class="w-full font-mono rounded-xl bg-deeDark border border-white/15 px-4 py-3 text-white focus:border-deeBlue focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-2">آيدي روم الترحيب (WELCOME_CHANNEL_ID)</label>
+            <input type="text" id="welcome_channel_id" onchange="updateExtra('welcome_channel_id', this.value)" class="w-full font-mono rounded-xl bg-deeDark border border-white/15 px-4 py-3 text-white focus:border-deeBlue focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-2">عنوان رسالة القوانين</label>
+            <input type="text" id="rules_title" onchange="updateExtra('rules_title', this.value)" class="w-full rounded-xl bg-deeDark border border-white/15 px-4 py-3 text-white focus:border-deeBlue focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-2">نص زر الموافقة</label>
+            <input type="text" id="accept_button_label" onchange="updateExtra('accept_button_label', this.value)" class="w-full rounded-xl bg-deeDark border border-white/15 px-4 py-3 text-white focus:border-deeBlue focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-200 mb-2">نص القوانين</label>
+          <textarea id="rules_text" rows="5" onchange="updateExtra('rules_text', this.value)" class="w-full rounded-xl bg-deeDark border border-white/15 px-4 py-3 text-white focus:border-deeBlue focus:outline-none"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: STREAMER & ACCOUNTS -->
+    <section id="tab-streamer" class="tab-content hidden space-y-6">
+      <div class="bg-deeCard border border-white/10 rounded-2xl p-6 space-y-5">
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <div>
+            <h3 class="text-lg font-bold text-white">بطاقة الستريمر والتاق المستهدف</h3>
+            <p class="text-xs text-deeSilver mt-0.5">إعداد الإرسال التلقائي لبطاقة بكج-الستريمر وتحديد التاق.</p>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="auto_send_streamer_card" class="w-5 h-5 accent-deeBlue" onchange="updateField('auto_send_streamer_card', this.checked)" />
+            <span class="text-sm font-bold text-white">إرسال تلقائي</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-2">التاق المستهدف (target_tag)</label>
+            <input type="text" id="target_tag" onchange="updateField('target_tag', this.value.trim())" class="w-full font-mono rounded-xl bg-deeDark border border-white/15 px-4 py-3 text-white focus:border-deeBlue focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-2">نص زر البطاقة</label>
+            <input type="text" id="streamer_button_label" value="بكج-الستريمر" onchange="updateExtra('streamer_button_label', this.value)" class="w-full rounded-xl bg-deeDark border border-white/15 px-4 py-3 text-white focus:border-deeBlue focus:outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-deeCard border border-white/10 rounded-2xl p-6 space-y-4">
+        <h3 class="text-lg font-bold text-white">روابط حساباتنا الرسمية</h3>
+        <div id="accountsLinksContainer" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: TICKETS -->
+    <section id="tab-tickets" class="tab-content hidden space-y-6">
+      <div class="bg-deeCard border border-white/10 rounded-2xl p-6 space-y-5">
+        <h3 class="text-lg font-bold text-white border-b border-white/10 pb-3">إعدادات نظام التذاكر</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-2">مهلة خمول التذاكر بالساعات (ticket_stage_hours)</label>
+            <input type="number" id="ticket_stage_hours" min="1" max="168" onchange="updateField('ticket_stage_hours', Number(this.value))" class="w-full rounded-xl bg-deeDark border border-white/15 px-4 py-3 text-white focus:border-deeBlue focus:outline-none" />
+            <p class="text-xs text-deeSilver mt-1">يرسل تحذير بعد هذه المدة، ويحذف التذكرة بعد ضعف المدة.</p>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-2">آيدي كاتيجوري التذاكر (TICKET_CATEGORY_ID)</label>
+            <input type="text" id="ticket_category_id" onchange="updateExtra('ticket_category_id', this.value)" class="w-full font-mono rounded-xl bg-deeDark border border-white/15 px-4 py-3 text-white focus:border-deeBlue focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-2">آيدي روم لوق التقييمات (RATING_LOG_CHANNEL_ID)</label>
+            <input type="text" id="rating_log_channel_id" onchange="updateExtra('rating_log_channel_id', this.value)" class="w-full font-mono rounded-xl bg-deeDark border border-white/15 px-4 py-3 text-white focus:border-deeBlue focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-2">آيدي روم أرشيف التذاكر (TRANSCRIPT_LOG_CHANNEL_ID)</label>
+            <input type="text" id="transcript_log_channel_id" onchange="updateExtra('transcript_log_channel_id', this.value)" class="w-full font-mono rounded-xl bg-deeDark border border-white/15 px-4 py-3 text-white focus:border-deeBlue focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="space-y-4 pt-2">
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-1">الرد التلقائي — شراء باقة</label>
+            <textarea id="pkg_auto_reply" rows="2" onchange="updateExtra('pkg_auto_reply', this.value)" class="w-full rounded-xl bg-deeDark border border-white/15 px-4 py-2.5 text-sm text-white focus:border-deeBlue focus:outline-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-1">الرد التلقائي — طلب خدمة / حل مشكلة</label>
+            <textarea id="issue_auto_reply" rows="2" onchange="updateExtra('issue_auto_reply', this.value)" class="w-full rounded-xl bg-deeDark border border-white/15 px-4 py-2.5 text-sm text-white focus:border-deeBlue focus:outline-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-200 mb-1">الرد التلقائي — تعديل الجودة أو أديت</label>
+            <textarea id="design_auto_reply" rows="2" onchange="updateExtra('design_auto_reply', this.value)" class="w-full rounded-xl bg-deeDark border border-white/15 px-4 py-2.5 text-sm text-white focus:border-deeBlue focus:outline-none"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: PERMISSIONS -->
+    <section id="tab-permissions" class="tab-content hidden space-y-6">
+      <div class="bg-deeCard border border-white/10 rounded-2xl p-6 space-y-5">
+        <div class="pb-3 border-b border-white/10">
+          <h3 class="text-lg font-bold text-white">إدارة الصلاحيات ورتب الإدارة</h3>
+          <p class="text-xs text-deeSilver mt-0.5">حدد الرتب المصرح لها بإدارة التذاكر، الحماية، وفحص صلاحيات البوت.</p>
+        </div>
+
+        <!-- Permissions Matrix -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-right border-collapse">
+            <thead>
+              <tr class="border-b border-white/10 text-deeSilver">
+                <th class="py-3 px-4">الصلاحية في دسكورد</th>
+                <th class="py-3 px-4">الاستخدام داخل deeLive</th>
+                <th class="py-3 px-4 text-center">مطلوبة</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5">
+              <tr class="hover:bg-white/5">
+                <td class="py-3 px-4 font-mono text-deeBlue font-bold">Administrator</td>
+                <td class="py-3 px-4 text-gray-300">الوصول الكامل للوحة التحكم وأوامر الإعداد</td>
+                <td class="py-3 px-4 text-center"><span class="px-2.5 py-1 rounded-full text-xs bg-emerald-500/20 text-emerald-400 font-bold">نعم</span></td>
+              </tr>
+              <tr class="hover:bg-white/5">
+                <td class="py-3 px-4 font-mono text-deeBlue font-bold">Manage Channels</td>
+                <td class="py-3 px-4 text-gray-300">إنشاء التذاكر ورومات اللوقات وضبط بوابة القوانين</td>
+                <td class="py-3 px-4 text-center"><span class="px-2.5 py-1 rounded-full text-xs bg-emerald-500/20 text-emerald-400 font-bold">نعم</span></td>
+              </tr>
+              <tr class="hover:bg-white/5">
+                <td class="py-3 px-4 font-mono text-deeBlue font-bold">Moderate Members</td>
+                <td class="py-3 px-4 text-gray-300">تطبيق الميوت (Timeout) تلقائياً عند السب أو القذف</td>
+                <td class="py-3 px-4 text-center"><span class="px-2.5 py-1 rounded-full text-xs bg-emerald-500/20 text-emerald-400 font-bold">نعم</span></td>
+              </tr>
+              <tr class="hover:bg-white/5">
+                <td class="py-3 px-4 font-mono text-deeBlue font-bold">Manage Roles</td>
+                <td class="py-3 px-4 text-gray-300">إعطاء رتبة العضو بعد الموافقة وسحب رتب المخربين</td>
+                <td class="py-3 px-4 text-center"><span class="px-2.5 py-1 rounded-full text-xs bg-emerald-500/20 text-emerald-400 font-bold">نعم</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Staff Role IDs -->
+        <div class="pt-4 border-t border-white/10">
+          <h4 class="text-sm font-bold text-white mb-2">رتب فريق الدعم والإدارة (STAFF_ROLE_IDS)</h4>
+          <div class="flex flex-col sm:flex-row gap-2 mb-3">
+            <input type="text" id="newStaffRoleInput" placeholder="أدخل آيدي الرتبة (مثال: 1575951197188399241)" class="flex-1 font-mono rounded-xl bg-deeDark border border-white/15 px-4 py-3 text-white focus:border-deeBlue focus:outline-none" />
+            <button type="button" onclick="addStaffRole()" class="px-5 py-3 rounded-xl bg-deeBlue hover:bg-deeBlueHover text-white font-bold text-sm transition">
+              + إضافة رتبة
+            </button>
+          </div>
+          <div id="staffRolesList" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 8: EXPORT JSON -->
+    <section id="tab-export" class="tab-content hidden space-y-6">
+      <div class="bg-deeCard border border-white/10 rounded-2xl p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+          <div>
+            <h3 class="text-lg font-bold text-white">معاينة وتصدير <code class="text-deeBlue font-mono">panel_config.json</code></h3>
+            <p class="text-xs text-deeSilver mt-0.5">هذا الملف متوافق مباشرة مع <code class="text-white font-mono">bot_v2_fixed.py</code>. انسخه أو حمّله وارفعه في مجلد البوت.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="resetDefaults()" class="px-4 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 text-sm font-bold transition">
+              استعادة الافتراضي
+            </button>
+            <button onclick="copyConfigJson()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold transition">
+              📋 نسخ الكود
+            </button>
+            <button onclick="downloadConfig()" class="px-5 py-2 rounded-xl bg-deeBlue hover:bg-deeBlueHover text-white text-sm font-bold transition shadow-lg shadow-deeBlue/30">
+              💾 تحميل panel_config.json
+            </button>
+          </div>
+        </div>
+
+        <pre id="jsonPreview" dir="ltr" class="w-full p-5 rounded-xl bg-deeDark border border-white/10 text-emerald-300 font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // Default panel_config.json values matching bot_v2_fixed.py
+    const defaultPanelConfig = {
+      security_enabled: true,
+      security_punishment: 'strip_roles',
+      chat_filter_enabled: true,
+      mute_minutes: 30,
+      enforce_rules_gate: true,
+      auto_send_streamer_card: false,
+      target_tag: 'dee',
+      ticket_stage_hours: 24,
+      panel_channel_id: 0,
+      panel_message_id: 0,
+    };
+
+    const defaultExtraConfig = {
+      security_action_limit: 4,
+      security_window_seconds: 10.0,
+      rules_channel_id: '1575951198027251784',
+      member_role_id: '1576780719190048861',
+      welcome_channel_id: '1575951198027251782',
+      rules_title: '✧ DEELIVE | القوانين 📜',
+      accept_button_label: '✅أضغط هنا للموافقه',
+      rules_text: 'أهلًا بك في deeLive ✨ يرجى الالتزام بالقوانين التالية لضمان تجربة مميزة للجميع.',
+      streamer_button_label: 'بكج-الستريمر',
+      ticket_category_id: '1576807371454419048',
+      rating_log_channel_id: '1575951198027251788',
+      transcript_log_channel_id: '1576820458958094367',
+      pkg_auto_reply: 'حياك الله يا {user} — تم تسجيل اختيارات باقتك بنجاح، يرجى انتظار فريق الدعم.',
+      issue_auto_reply: 'حياك الله يا {user} — تم تسجيل بيانات طلبك بنجاح، ويمكنك إرفاق صور أو مقطع توضيحي.',
+      design_auto_reply: 'حياك الله يا {user} — اكتب تفاصيل تعديل الجودة أو الأديت المطلوب ليتم تسعيره والبدء به.',
+      bad_words: ['كس', 'كسمك', 'زب', 'زق', 'خرا', 'طيز', 'عرص', 'خول', 'شرموط', 'قحبة', 'يلعن', 'ملعون'],
+      staff_role_ids: ['1575951197188399241'],
+      accounts_links: [
+        { name: 'تيك توك', url: 'https://www.tiktok.com/@o.x6?_r=1&_t=ZS-9CGJjJyXWAG' },
+        { name: 'واتساب', url: 'https://iwtsp.com/966509717395' },
+        { name: 'Telegram', url: 'https://t.me/powerdeee' },
+      ],
+    };
+
+    let panelConfig = { ...defaultPanelConfig };
+    let extraConfig = JSON.parse(JSON.stringify(defaultExtraConfig));
+
+    const tabMeta = {
+      overview: { title: 'نظرة عامة', subtitle: 'حالة البوتين والتحكم السريع في إعدادات سيرفر deeLive Studio.' },
+      security: { title: 'الحماية (Anti-Nuke)', subtitle: 'ضبط قواعد الحماية والعقوبات التلقائية ضد التخريب.' },
+      filter: { title: 'فلتر الشات', subtitle: 'إدارة مدة الميوت الأساسية وقائمة الكلمات الممنوعة.' },
+      rules: { title: 'القوانين وبوابة الدخول', subtitle: 'تخصيص بوابة القوانين ومعرفات الرومات والرتب الأساسية.' },
+      streamer: { title: 'الستريمر وحساباتنا', subtitle: 'إدارة بطاقة بكج-الستريمر، التاق المستهدف، وروابط التواصل.' },
+      tickets: { title: 'نظام التذاكر', subtitle: 'تعديل مهلة الخمول، رومات الأرشيف، والردود التلقائية.' },
+      permissions: { title: 'إدارة الصلاحيات', subtitle: 'مراجعة صلاحيات البوت وإدارة رتب فريق الدعم (STAFF_ROLE_IDS).' },
+      export: { title: 'تصدير panel_config.json', subtitle: 'معاينة حية وتحميل ملف الإعدادات المتوافق مع bot_v2_fixed.py.' },
+    };
+
+    // Toast notification
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-red-600/95 border-red-400 text-white'
+        : 'bg-deeNavy/95 border-deeBlue text-white';
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-sm font-bold flex items-center gap-2 transition-all duration-300 ${colors}`;
+      toast.innerHTML = `<span>${type === 'error' ? '⚠️' : '✅'}</span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // Navigation Tabs
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        switchTab(target);
+        closeMobileSidebar();
+      });
+    });
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+      const activeSec = document.getElementById(`tab-${tabId}`);
+      if (activeSec) activeSec.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        if (b.getAttribute('data-tab') === tabId) {
+          b.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition bg-deeBlue text-white shadow-md shadow-deeBlue/30';
+        } else {
+          b.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition text-gray-300 hover:bg-white/5 hover:text-white';
+        }
+      });
+
+      if (tabMeta[tabId]) {
+        document.getElementById('pageTitle').textContent = tabMeta[tabId].title;
+        document.getElementById('pageSubtitle').textContent = tabMeta[tabId].subtitle;
+      }
+      if (tabId === 'export') updateJsonPreview();
+    }
+
+    // Mobile Sidebar
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      sidebar.classList.remove('translate-x-full');
+      overlay.classList.remove('hidden');
+    });
+    function closeMobileSidebar() {
+      sidebar.classList.add('translate-x-full');
+      overlay.classList.add('hidden');
+    }
+    document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileSidebar);
+    overlay.addEventListener('click', closeMobileSidebar);
+
+    // Sync UI from state
+    function renderAll() {
+      // Quick toggles & primary fields
+      const boolKeys = ['security_enabled', 'chat_filter_enabled', 'enforce_rules_gate', 'auto_send_streamer_card'];
+      boolKeys.forEach(k => {
+        const el = document.getElementById(k);
+        const qel = document.getElementById(`quick_${k}`);
+        if (el) el.checked = Boolean(panelConfig[k]);
+        if (qel) qel.checked = Boolean(panelConfig[k]);
+      });
+
+      document.getElementById('security_punishment').value = panelConfig.security_punishment;
+      document.getElementById('mute_minutes').value = panelConfig.mute_minutes;
+      document.getElementById('target_tag').value = panelConfig.target_tag;
+      document.getElementById('ticket_stage_hours').value = panelConfig.ticket_stage_hours;
+
+      // Extra fields
+      document.getElementById('security_action_limit').value = extraConfig.security_action_limit;
+      document.getElementById('security_window_seconds').value = extraConfig.security_window_seconds;
+      document.getElementById('rules_channel_id').value = extraConfig.rules_channel_id;
+      document.getElementById('member_role_id').value = extraConfig.member_role_id;
+      document.getElementById('welcome_channel_id').value = extraConfig.welcome_channel_id;
+      document.getElementById('rules_title').value = extraConfig.rules_title;
+      document.getElementById('accept_button_label').value = extraConfig.accept_button_label;
+      document.getElementById('rules_text').value = extraConfig.rules_text;
+      document.getElementById('streamer_button_label').value = extraConfig.streamer_button_label;
+      document.getElementById('ticket_category_id').value = extraConfig.ticket_category_id;
+      document.getElementById('rating_log_channel_id').value = extraConfig.rating_log_channel_id;
+      document.getElementById('transcript_log_channel_id').value = extraConfig.transcript_log_channel_id;
+      document.getElementById('pkg_auto_reply').value = extraConfig.pkg_auto_reply;
+      document.getElementById('issue_auto_reply').value = extraConfig.issue_auto_reply;
+      document.getElementById('design_auto_reply').value = extraConfig.design_auto_reply;
+
+      // Overview stat cards
+      const punishMap = { strip_roles: 'سحب الرتب', kick: 'طرد (Kick)', ban: 'حظر (Ban)' };
+      const secEl = document.getElementById('statSecurity');
+      secEl.textContent = panelConfig.security_enabled ? 'مفعلة' : 'متوقفة';
+      secEl.className = `text-xl font-extrabold ${panelConfig.security_enabled ? 'text-emerald-400' : 'text-red-400'}`;
+      document.getElementById('statPunishment').textContent = punishMap[panelConfig.security_punishment] || panelConfig.security_punishment;
+
+      const filEl = document.getElementById('statFilter');
+      filEl.textContent = panelConfig.chat_filter_enabled ? 'مفعل' : 'متوقف';
+      filEl.className = `text-xl font-extrabold ${panelConfig.chat_filter_enabled ? 'text-emerald-400' : 'text-red-400'}`;
+      document.getElementById('statMuteMins').textContent = panelConfig.mute_minutes;
+      document.getElementById('statTag').textContent = panelConfig.target_tag || 'dee';
+      document.getElementById('statTicketHours').textContent = panelConfig.ticket_stage_hours;
+      document.getElementById('statTicketDeleteHours').textContent = panelConfig.ticket_stage_hours * 2;
+
+      renderBadWords();
+      renderStaffRoles();
+      renderAccountsLinks();
+      updateJsonPreview();
+    }
+
+    function updateField(key, value) {
+      panelConfig[key] = value;
+      renderAll();
+      showToast('تم تحديث الإعداد وحفظه في المعاينة');
+    }
+
+    function syncFromQuick(key, value) {
+      panelConfig[key] = value;
+      renderAll();
+      showToast(value ? 'تم التفعيل بنجاح' : 'تم الإيقاف بنجاح');
+    }
+
+    function updateExtra(key, value) {
+      extraConfig[key] = value;
+      showToast('تم تحديث القيمة');
+    }
+
+    function setMutePreset(mins) {
+      panelConfig.mute_minutes = mins;
+      renderAll();
+      showToast(`تم ضبط الميوت الأساسي على ${mins} دقيقة`);
+    }
+
+    // Bad words management
+    function renderBadWords() {
+      const container = document.getElementById('badWordsList');
+      document.getElementById('badWordsCount').textContent = extraConfig.bad_words.length;
+      container.innerHTML = '';
+      extraConfig.bad_words.forEach((word, idx) => {
+        const tag = document.createElement('span');
+        tag.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/15 border border-red-500/30 text-red-300 text-xs font-semibold';
+        tag.innerHTML = `${word} <button type="button" onclick="removeBadWord(${idx})" class="hover:text-white font-bold">×</button>`;
+        container.appendChild(tag);
+      });
+    }
+
+    function addBadWord() {
+      const input = document.getElementById('newBadWordInput');
+      const val = input.value.trim();
+      if (!val) return;
+      if (extraConfig.bad_words.includes(val)) {
+        showToast('الكلمة موجودة مسبقاً', 'error');
+        return;
+      }
+      extraConfig.bad_words.push(val);
+      input.value = '';
+      renderBadWords();
+      showToast(`تمت إضافة "${val}"`);
+    }
+
+    function removeBadWord(index) {
+      extraConfig.bad_words.splice(index, 1);
+      renderBadWords();
+      showToast('تم حذف الكلمة');
+    }
+
+    // Staff roles management
+    function renderStaffRoles() {
+      const container = document.getElementById('staffRolesList');
+      container.innerHTML = '';
+      extraConfig.staff_role_ids.forEach((rid, idx) => {
+        const chip = document.createElement('span');
+        chip.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-deeNavy border border-deeBlue/40 text-white font-mono text-xs font-bold';
+        chip.innerHTML = `${rid} <button type="button" onclick="removeStaffRole(${idx})" class="text-red-400 hover:text-red-300 font-bold">×</button>`;
+        container.appendChild(chip);
+      });
+    }
+
+    function addStaffRole() {
+      const input = document.getElementById('newStaffRoleInput');
+      const val = input.value.trim();
+      if (!/^\d+$/.test(val)) {
+        showToast('يرجى إدخال آيدي رقمي صحيح للرتبة', 'error');
+        return;
+      }
+      if (extraConfig.staff_role_ids.includes(val)) {
+        showToast('الرتبة مضافة مسبقاً', 'error');
+        return;
+      }
+      extraConfig.staff_role_ids.push(val);
+      input.value = '';
+      renderStaffRoles();
+      showToast('تمت إضافة رتبة الإدارة');
+    }
+
+    function removeStaffRole(index) {
+      extraConfig.staff_role_ids.splice(index, 1);
+      renderStaffRoles();
+      showToast('تمت إزالة رتبة الإدارة');
+    }
+
+    // Accounts links
+    function renderAccountsLinks() {
+      const container = document.getElementById('accountsLinksContainer');
+      container.innerHTML = '';
+      extraConfig.accounts_links.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 rounded-xl bg-deeDark/70 border border-white/5';
+        row.innerHTML = `
+          <input type="text" value="${item.name}" onchange="extraConfig.accounts_links[${idx}].name = this.value; showToast('تم تعديل اسم المنصة')" class="rounded-lg bg-deeCard border border-white/10 px-3 py-2 text-sm text-white focus:border-deeBlue focus:outline-none" />
+          <input type="text" dir="ltr" value="${item.url}" onchange="extraConfig.accounts_links[${idx}].url = this.value; showToast('تم تعديل الرابط')" class="sm:col-span-2 rounded-lg bg-deeCard border border-white/10 px-3 py-2 text-sm font-mono text-deeBlue focus:border-deeBlue focus:outline-none" />
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    // JSON Preview & Export
+    function updateJsonPreview() {
+      const pre = document.getElementById('jsonPreview');
+      if (pre) pre.textContent = JSON.stringify(panelConfig, null, 2);
+    }
+
+    function copyConfigJson() {
+      const text = JSON.stringify(panelConfig, null, 2);
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ panel_config.json إلى الحافظة!');
+      } catch (e) {
+        showToast('تعذر النسخ، جرّب التحديد اليدوي', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function downloadConfig() {
+      const text = JSON.stringify(panelConfig, null, 2);
+      const blob = new Blob([text], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'panel_config.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('تم تحميل ملف panel_config.json بنجاح!');
+    }
+
+    function resetDefaults() {
+      panelConfig = { ...defaultPanelConfig };
+      extraConfig = JSON.parse(JSON.stringify(defaultExtraConfig));
+      renderAll();
+      showToast('تمت استعادة الإعدادات الافتراضية');
+    }
+
+    // Initialize
+    renderAll();
+  </script>
+</body>
+</html>
