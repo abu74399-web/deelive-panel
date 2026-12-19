@@ -5,8 +5,12 @@ export default {
     }
 
     const auth = request.headers.get("X-Panel-Key");
-    if (!auth || auth !== env.PANEL_PASSWORD) {
+    if (!env.PANEL_PASSWORD || !auth || auth !== env.PANEL_PASSWORD) {
       return jsonResponse({ error: "Unauthorized" }, 401);
+    }
+
+    if (!env.GITHUB_TOKEN) {
+      return jsonResponse({ error: "Missing GITHUB_TOKEN secret" }, 500);
     }
 
     const apiUrl =
@@ -25,22 +29,30 @@ export default {
     }
 
     if (request.method === "PUT") {
-      const body = await request.json();
+      const body = await request.json().catch(() => null);
+      if (!body || typeof body.config !== "object" || body.config === null) {
+        return jsonResponse({ error: "Invalid config payload" }, 400);
+      }
+
       const currentRes = await fetch(`${apiUrl}?ref=main`, { headers: ghHeaders });
-      const current = await currentRes.json();
+      const current = currentRes.ok ? await currentRes.json() : null;
 
       const jsonStr = JSON.stringify(body.config, null, 2);
-      const base64 = btoa(unescape(encodeURIComponent(jsonStr)));
+      const base64 = bytesToBase64(new TextEncoder().encode(jsonStr));
+
+      const payload = {
+        message: "panel: update from web dashboard",
+        content: base64,
+        branch: "main",
+      };
+      if (current && current.sha) {
+        payload.sha = current.sha;
+      }
 
       const putRes = await fetch(apiUrl, {
         method: "PUT",
         headers: ghHeaders,
-        body: JSON.stringify({
-          message: "panel: update from web dashboard",
-          content: base64,
-          sha: current.sha,
-          branch: "main",
-        }),
+        body: JSON.stringify(payload),
       });
       const result = await putRes.json();
       return jsonResponse(result, putRes.status);
@@ -49,6 +61,15 @@ export default {
     return jsonResponse({ error: "Method not allowed" }, 405);
   },
 };
+
+function bytesToBase64(bytes) {
+  let binary = "";
+  const chunkSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
 
 function corsHeaders() {
   return {
