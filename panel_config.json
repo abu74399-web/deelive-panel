@@ -1,87 +1,32 @@
-export default {
-  async fetch(request, env) {
-    if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: corsHeaders() });
+{
+  "security_enabled": true,
+  "chat_filter_enabled": true,
+  "enforce_rules_gate": false,
+  "auto_send_streamer_card": false,
+  "security_punishment": "strip_roles",
+  "mute_minutes": 30,
+  "target_tag": "dee",
+  "ticket_stage_hours": 24,
+  "banner_image_url": "",
+  "accounts_banner_url": "",
+  "streamer_card_image_url": "",
+  "ticket_panel_banner_url": "",
+  "ticket_open_banner_url": "",
+  "custom_panels": [
+    {
+      "id": "accounts_panel",
+      "title": "حساباتنا الرسمية",
+      "channel_id": "1575951198027251782",
+      "image_url": "",
+      "text": "تابع حسابات deeLive Studio الرسمية والمنصات المعتمدة.",
+      "buttons": [
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@qxmb",
+          "emoji": "🎵"
+        }
+      ],
+      "updated_at": 1734650000000
     }
-
-    const auth = request.headers.get("X-Panel-Key");
-    if (!env.PANEL_PASSWORD || !auth || auth !== env.PANEL_PASSWORD) {
-      return jsonResponse({ error: "Unauthorized" }, 401);
-    }
-
-    if (!env.GITHUB_TOKEN) {
-      return jsonResponse({ error: "Missing GITHUB_TOKEN secret" }, 500);
-    }
-
-    const apiUrl =
-      "https://api.github.com/repos/abu74399-web/deelive-panel/contents/panel_config.json";
-    const ghHeaders = {
-      Authorization: `Bearer ${env.GITHUB_TOKEN}`,
-      Accept: "application/vnd.github+json",
-      "Content-Type": "application/json",
-      "User-Agent": "deeLive-Panel-Worker",
-    };
-
-    if (request.method === "GET") {
-      const res = await fetch(`${apiUrl}?ref=main`, { headers: ghHeaders });
-      const data = await res.json();
-      return jsonResponse(data, res.status);
-    }
-
-    if (request.method === "PUT") {
-      const body = await request.json().catch(() => null);
-      if (!body || typeof body.config !== "object" || body.config === null) {
-        return jsonResponse({ error: "Invalid config payload" }, 400);
-      }
-
-      const currentRes = await fetch(`${apiUrl}?ref=main`, { headers: ghHeaders });
-      const current = currentRes.ok ? await currentRes.json() : null;
-
-      const jsonStr = JSON.stringify(body.config, null, 2);
-      const base64 = bytesToBase64(new TextEncoder().encode(jsonStr));
-
-      const payload = {
-        message: "panel: update from web dashboard",
-        content: base64,
-        branch: "main",
-      };
-      if (current && current.sha) {
-        payload.sha = current.sha;
-      }
-
-      const putRes = await fetch(apiUrl, {
-        method: "PUT",
-        headers: ghHeaders,
-        body: JSON.stringify(payload),
-      });
-      const result = await putRes.json();
-      return jsonResponse(result, putRes.status);
-    }
-
-    return jsonResponse({ error: "Method not allowed" }, 405);
-  },
-};
-
-function bytesToBase64(bytes) {
-  let binary = "";
-  const chunkSize = 0x8000;
-  for (let i = 0; i < bytes.length; i += chunkSize) {
-    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
-  }
-  return btoa(binary);
-}
-
-function corsHeaders() {
-  return {
-    "Access-Control-Allow-Origin": "https://abu74399-web.github.io",
-    "Access-Control-Allow-Methods": "GET, PUT, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, X-Panel-Key",
-  };
-}
-
-function jsonResponse(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { "Content-Type": "application/json", ...corsHeaders() },
-  });
+  ]
 }
