@@ -1,0 +1,66 @@
+export default {
+  async fetch(request, env) {
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: corsHeaders() });
+    }
+
+    const auth = request.headers.get("X-Panel-Key");
+    if (!auth || auth !== env.PANEL_PASSWORD) {
+      return jsonResponse({ error: "Unauthorized" }, 401);
+    }
+
+    const apiUrl =
+      "https://api.github.com/repos/abu74399-web/deelive-panel/contents/panel_config.json";
+    const ghHeaders = {
+      Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json",
+      "User-Agent": "deeLive-Panel-Worker",
+    };
+
+    if (request.method === "GET") {
+      const res = await fetch(`${apiUrl}?ref=main`, { headers: ghHeaders });
+      const data = await res.json();
+      return jsonResponse(data, res.status);
+    }
+
+    if (request.method === "PUT") {
+      const body = await request.json();
+      const currentRes = await fetch(`${apiUrl}?ref=main`, { headers: ghHeaders });
+      const current = await currentRes.json();
+
+      const jsonStr = JSON.stringify(body.config, null, 2);
+      const base64 = btoa(unescape(encodeURIComponent(jsonStr)));
+
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers: ghHeaders,
+        body: JSON.stringify({
+          message: "panel: update from web dashboard",
+          content: base64,
+          sha: current.sha,
+          branch: "main",
+        }),
+      });
+      const result = await putRes.json();
+      return jsonResponse(result, putRes.status);
+    }
+
+    return jsonResponse({ error: "Method not allowed" }, 405);
+  },
+};
+
+function corsHeaders() {
+  return {
+    "Access-Control-Allow-Origin": "https://abu74399-web.github.io",
+    "Access-Control-Allow-Methods": "GET, PUT, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, X-Panel-Key",
+  };
+}
+
+function jsonResponse(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json", ...corsHeaders() },
+  });
+}
