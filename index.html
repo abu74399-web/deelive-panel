@@ -9,7 +9,6 @@
       --bg-dark: #090d16;
       --bg-card: #0e1628;
       --bg-input: #070b14;
-      --navy: #001f3f;
       --blue: #0074D9;
       --blue-glow: rgba(0, 116, 217, 0.35);
       --text: #f0f4fa;
@@ -17,232 +16,79 @@
       --border: #1d2d4a;
       --success: #2ecc71;
       --danger: #e74c3c;
-      --warning: #f1c40f;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, sans-serif; }
-
     body {
       background: radial-gradient(circle at top right, #001f3f 0%, var(--bg-dark) 55%);
       color: var(--text);
       min-height: 100vh;
       padding: 20px;
     }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
+    .container { max-width: 1120px; margin: 0 auto; }
     header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      padding: 20px 24px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.45);
-      margin-bottom: 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px;
+      padding: 20px 24px; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; margin-bottom: 20px;
     }
-
-    .brand h1 {
-      font-size: 1.5rem;
-      color: #fff;
-      text-shadow: 0 0 12px var(--blue-glow);
-    }
+    .brand h1 { font-size: 1.5rem; text-shadow: 0 0 12px var(--blue-glow); }
     .brand p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
-
     .status-badge {
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      background: rgba(231, 76, 60, 0.15);
-      color: #ff8b7d;
-      border: 1px solid rgba(231, 76, 60, 0.35);
+      padding: 8px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+      background: rgba(231, 76, 60, 0.15); color: #ff8b7d; border: 1px solid rgba(231, 76, 60, 0.35);
     }
     .status-badge.online {
-      background: rgba(46, 204, 113, 0.15);
-      color: #7ef0ae;
-      border-color: rgba(46, 204, 113, 0.35);
+      background: rgba(46, 204, 113, 0.15); color: #7ef0ae; border-color: rgba(46, 204, 113, 0.35);
     }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
     .tab-btn {
-      padding: 12px 18px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 0.95rem;
-      font-weight: 600;
-      transition: 0.2s;
+      padding: 12px 18px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--muted); cursor: pointer; font-weight: 600;
     }
-    .tab-btn:hover { border-color: var(--blue); color: #fff; }
-    .tab-btn.active {
-      background: var(--blue);
-      color: #fff;
-      border-color: var(--blue);
-      box-shadow: 0 0 16px var(--blue-glow);
-    }
-
+    .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); box-shadow: 0 0 16px var(--blue-glow); }
     .panel-section { display: none; }
     .panel-section.active { display: block; }
-
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 18px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; margin-bottom: 18px;
     }
-    .card h2 {
-      font-size: 1.15rem;
-      margin-bottom: 14px;
-      color: #fff;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
+    .card h2 { font-size: 1.15rem; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-input); color: var(--text); font-size: 0.95rem; outline: none;
     }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    input[type="text"],
-    input[type="password"],
-    input[type="number"],
-    input[type="url"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-input);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
-      transition: 0.2s;
-    }
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(0, 116, 217, 0.2);
-    }
+    input:focus, select:focus, textarea:focus { border-color: var(--blue); }
     textarea { min-height: 90px; resize: vertical; }
-
     .toggle-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 14px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 14px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px;
     }
-    .toggle-row span { font-size: 0.92rem; }
-    .toggle-row input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--blue);
-      cursor: pointer;
-    }
-
+    .toggle-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--blue); cursor: pointer; }
     .img-preview-box {
-      margin-top: 8px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px dashed var(--border);
-      background: var(--bg-input);
-      min-height: 90px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 0.82rem;
+      margin-top: 8px; border-radius: 10px; overflow: hidden; border: 1px dashed var(--border);
+      background: var(--bg-input); min-height: 90px; display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.82rem;
     }
-    .img-preview-box img {
-      width: 100%;
-      max-height: 180px;
-      object-fit: cover;
-      display: block;
-    }
-
+    .img-preview-box img { width: 100%; max-height: 180px; object-fit: cover; display: block; }
     .btn {
-      padding: 11px 20px;
-      border: none;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      padding: 11px 20px; border: none; border-radius: 10px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
     }
-    .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 0 14px var(--blue-glow); }
-    .btn-primary:hover { filter: brightness(1.1); }
+    .btn-primary { background: var(--blue); color: #fff; }
     .btn-success { background: var(--success); color: #051c0e; }
     .btn-danger { background: rgba(231, 76, 60, 0.2); color: #ff8b7d; border: 1px solid rgba(231, 76, 60, 0.4); }
     .btn-secondary { background: #1a2740; color: #fff; border: 1px solid var(--border); }
-
     .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-
-    .link-item {
-      display: grid;
-      grid-template-columns: 1fr 2fr 90px auto;
-      gap: 8px;
-      margin-bottom: 8px;
-      align-items: center;
-    }
-    @media (max-width: 700px) {
-      .link-item { grid-template-columns: 1fr; }
-    }
-
+    .link-item { display: grid; grid-template-columns: 1fr 2fr 90px auto; gap: 8px; margin-bottom: 8px; align-items: center; }
+    @media (max-width: 700px) { .link-item { grid-template-columns: 1fr; } }
     .saved-panel-item {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; margin-bottom: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     }
-
     .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      background: #101b30;
-      color: #fff;
-      border: 1px solid var(--blue);
-      padding: 12px 18px;
-      border-radius: 12px;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
-      display: none;
-      z-index: 999;
-      font-size: 0.92rem;
+      position: fixed; bottom: 20px; left: 20px; background: #101b30; color: #fff;
+      border: 1px solid var(--blue); padding: 12px 18px; border-radius: 12px; display: none; z-index: 999;
     }
   </style>
 </head>
@@ -251,7 +97,7 @@
     <header>
       <div class="brand">
         <h1>🎛️ deeLive Studio — لوحة التحكم الكاملة</h1>
-        <p>تحكم بالبوت، الصور والبنرات، ومنشئ اللوحات المخصصة مع حفظ دائم في البوت</p>
+        <p>أي تعديل هنا يُحفظ مباشرة في البوت (panel_config.json) ويُطبّق فوراً</p>
       </div>
       <div id="connStatus" class="status-badge">غير متصل بالبوت</div>
     </header>
@@ -263,52 +109,28 @@
       <button class="tab-btn" onclick="openTab('apiTab', this)">🔌 الاتصال بالبوت</button>
     </div>
 
-    <!-- 1) إعدادات البوت -->
     <section id="settingsTab" class="panel-section active">
       <div class="card">
         <h2>🛡️ الحماية وفلتر الشات</h2>
         <div class="grid">
-          <div class="toggle-row">
-            <span>تفعيل الحماية (Anti-Nuke)</span>
-            <input type="checkbox" id="security_enabled" />
-          </div>
-          <div class="toggle-row">
-            <span>تفعيل فلتر الشات (السب والقذف)</span>
-            <input type="checkbox" id="chat_filter_enabled" />
-          </div>
-          <div class="toggle-row">
-            <span>تفعيل بوابة القوانين التلقائية</span>
-            <input type="checkbox" id="enforce_rules_gate" />
-          </div>
-          <div class="toggle-row">
-            <span>إرسال بطاقة الستريمر تلقائياً</span>
-            <input type="checkbox" id="auto_send_streamer_card" />
-          </div>
+          <div class="toggle-row"><span>تفعيل الحماية (Anti-Nuke)</span><input type="checkbox" id="security_enabled" /></div>
+          <div class="toggle-row"><span>تفعيل فلتر الشات</span><input type="checkbox" id="chat_filter_enabled" /></div>
+          <div class="toggle-row"><span>بوابة القوانين التلقائية</span><input type="checkbox" id="enforce_rules_gate" /></div>
+          <div class="toggle-row"><span>إرسال بطاقة الستريمر تلقائياً</span><input type="checkbox" id="auto_send_streamer_card" /></div>
         </div>
-
         <div class="grid" style="margin-top: 16px;">
           <div>
-            <label>عقوبة الحماية (Anti-Nuke)</label>
+            <label>عقوبة الحماية</label>
             <select id="security_punishment">
-              <option value="strip_roles">سحب الرتب (Strip Roles)</option>
+              <option value="strip_roles">سحب الرتب</option>
               <option value="kick">طرد (Kick)</option>
               <option value="ban">حظر (Ban)</option>
             </select>
           </div>
-          <div>
-            <label>مدة الميوت الأساسية (دقيقة)</label>
-            <input type="number" id="mute_minutes" min="1" value="30" />
-          </div>
-          <div>
-            <label>التاق المستهدف</label>
-            <input type="text" id="target_tag" placeholder="dee" />
-          </div>
-          <div>
-            <label>مهلة خمول التذاكر (ساعة)</label>
-            <input type="number" id="ticket_stage_hours" min="1" value="24" />
-          </div>
+          <div><label>مدة الميوت (دقيقة)</label><input type="number" id="mute_minutes" min="1" value="30" /></div>
+          <div><label>التاق المستهدف</label><input type="text" id="target_tag" value="dee" /></div>
+          <div><label>مهلة خمول التذاكر (ساعة)</label><input type="number" id="ticket_stage_hours" min="1" value="24" /></div>
         </div>
-
         <div class="btn-row">
           <button class="btn btn-primary" onclick="saveConfigToBot()">💾 حفظ الإعدادات في البوت</button>
           <button class="btn btn-secondary" onclick="loadConfigFromBot()">🔄 تحديث من البوت</button>
@@ -316,34 +138,33 @@
       </div>
     </section>
 
-    <!-- 2) الصور والبنرات -->
     <section id="imagesTab" class="panel-section">
       <div class="card">
-        <h2>🖼️ إدارة جميع صور وبنرات الأوامر</h2>
+        <h2>🖼️ إدارة صور وبنرات الأوامر</h2>
         <div class="grid">
           <div>
-            <label>بنر الترحيب (banner_image_url)</label>
-            <input type="url" id="banner_image_url" placeholder="https://..." oninput="updatePreview(this, 'prev_welcome')" />
+            <label>بنر الترحيب</label>
+            <input type="url" id="banner_image_url" oninput="updatePreview(this, 'prev_welcome')" />
             <div class="img-preview-box" id="prev_welcome">لا توجد صورة</div>
           </div>
           <div>
-            <label>بنر حساباتنا (accounts_banner_url)</label>
-            <input type="url" id="accounts_banner_url" placeholder="https://..." oninput="updatePreview(this, 'prev_accounts')" />
+            <label>بنر حساباتنا</label>
+            <input type="url" id="accounts_banner_url" oninput="updatePreview(this, 'prev_accounts')" />
             <div class="img-preview-box" id="prev_accounts">لا توجد صورة</div>
           </div>
           <div>
-            <label>صورة بطاقة الستريمر (streamer_card_image_url)</label>
-            <input type="url" id="streamer_card_image_url" placeholder="https://..." oninput="updatePreview(this, 'prev_streamer')" />
+            <label>صورة بطاقة الستريمر</label>
+            <input type="url" id="streamer_card_image_url" oninput="updatePreview(this, 'prev_streamer')" />
             <div class="img-preview-box" id="prev_streamer">لا توجد صورة</div>
           </div>
           <div>
-            <label>بنر لوحة التذاكر (ticket_panel_banner_url)</label>
-            <input type="url" id="ticket_panel_banner_url" placeholder="https://..." oninput="updatePreview(this, 'prev_tpanel')" />
+            <label>بنر لوحة التذاكر</label>
+            <input type="url" id="ticket_panel_banner_url" oninput="updatePreview(this, 'prev_tpanel')" />
             <div class="img-preview-box" id="prev_tpanel">لا توجد صورة</div>
           </div>
           <div>
-            <label>بنر داخل التذكرة (ticket_open_banner_url)</label>
-            <input type="url" id="ticket_open_banner_url" placeholder="https://..." oninput="updatePreview(this, 'prev_topen')" />
+            <label>بنر داخل التذكرة</label>
+            <input type="url" id="ticket_open_banner_url" oninput="updatePreview(this, 'prev_topen')" />
             <div class="img-preview-box" id="prev_topen">لا توجد صورة</div>
           </div>
         </div>
@@ -353,39 +174,25 @@
       </div>
     </section>
 
-    <!-- 3) منشئ اللوحات المخصصة -->
     <section id="panelsTab" class="panel-section">
       <div class="card">
         <h2>➕ إنشاء أو تعديل لوحة مخصصة (مثل حساباتنا)</h2>
         <input type="hidden" id="cp_id" />
         <div class="grid">
-          <div>
-            <label>عنوان اللوحة (للموقع فقط أو الإيمبد)</label>
-            <input type="text" id="cp_title" placeholder="مثال: حساباتنا الرسمية" />
-          </div>
-          <div>
-            <label>آيدي الروم (Channel ID)</label>
-            <input type="text" id="cp_channel_id" placeholder="1575951198027251782" />
-          </div>
-          <div>
-            <label>رابط الصورة / البنر (اختياري)</label>
-            <input type="url" id="cp_image_url" placeholder="https://..." oninput="updatePreview(this, 'prev_cp')" />
-          </div>
+          <div><label>العنوان</label><input type="text" id="cp_title" placeholder="حساباتنا الرسمية" /></div>
+          <div><label>آيدي الروم (Channel ID)</label><input type="text" id="cp_channel_id" placeholder="1575951198027251782" /></div>
+          <div><label>رابط الصورة / البنر</label><input type="url" id="cp_image_url" oninput="updatePreview(this, 'prev_cp')" /></div>
         </div>
-
         <div style="margin-top: 12px;">
-          <label>النص داخل الرسالة (اختياري)</label>
-          <textarea id="cp_text" placeholder="اكتب النص الذي سيظهر فوق الأزرار..."></textarea>
+          <label>النص فوق الأزرار</label>
+          <textarea id="cp_text"></textarea>
         </div>
-
         <div class="img-preview-box" id="prev_cp" style="margin-top: 12px;">معاينة صورة اللوحة</div>
-
         <div style="margin-top: 18px;">
           <label>الأزرار والروابط تحت الرسالة</label>
           <div id="buttonsContainer"></div>
           <button class="btn btn-secondary" style="margin-top: 8px;" onclick="addButtonRow()">➕ إضافة زر رابط</button>
         </div>
-
         <div class="btn-row">
           <button class="btn btn-success" onclick="saveAndPublishPanel()">🚀 حفظ ونشر في الروم</button>
           <button class="btn btn-secondary" onclick="resetPanelForm()">🧹 مسح النموذج</button>
@@ -398,22 +205,12 @@
       </div>
     </section>
 
-    <!-- 4) الاتصال بالبوت -->
     <section id="apiTab" class="panel-section">
       <div class="card">
-        <h2>🔌 إعدادات الاتصال بالـ API الخاص بالبوت</h2>
-        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 14px;">
-          ضع رابط سيرفر البوت (HTTPS أفضل مع GitHub Pages) وكلمة المرور المطابقة لـ <code>DASHBOARD_PASSWORD</code> في <code>bot.py</code>.
-        </p>
+        <h2>🔌 إعدادات الاتصال بالبوت</h2>
         <div class="grid">
-          <div>
-            <label>رابط الـ API (بدون / في النهاية)</label>
-            <input type="url" id="apiBaseUrl" placeholder="https://your-bot-tunnel.trycloudflare.com" />
-          </div>
-          <div>
-            <label>كلمة المرور (DASHBOARD_PASSWORD)</label>
-            <input type="password" id="apiKey" placeholder="••••••" />
-          </div>
+          <div><label>رابط الـ API (HTTPS)</label><input type="url" id="apiBaseUrl" placeholder="https://your-tunnel.trycloudflare.com" /></div>
+          <div><label>كلمة المرور (DASHBOARD_PASSWORD)</label><input type="password" id="apiKey" /></div>
         </div>
         <div class="btn-row">
           <button class="btn btn-primary" onclick="saveApiSettings()">✅ حفظ الاتصال وجلب البيانات</button>
@@ -427,23 +224,7 @@
   <script>
     const LS_API_URL = "deelive_api_url";
     const LS_API_KEY = "deelive_api_key";
-
-    let currentConfig = {
-      security_enabled: true,
-      security_punishment: "strip_roles",
-      chat_filter_enabled: true,
-      mute_minutes: 30,
-      enforce_rules_gate: true,
-      auto_send_streamer_card: false,
-      target_tag: "dee",
-      ticket_stage_hours: 24,
-      banner_image_url: "",
-      accounts_banner_url: "",
-      streamer_card_image_url: "",
-      ticket_panel_banner_url: "",
-      ticket_open_banner_url: "",
-      custom_panels: []
-    };
+    let currentConfig = { custom_panels: [] };
 
     function showToast(msg, isError = false) {
       const t = document.getElementById("toast");
@@ -463,10 +244,7 @@
     function updatePreview(inputEl, boxId) {
       const box = document.getElementById(boxId);
       const val = (inputEl.value || "").trim();
-      if (!val) {
-        box.innerHTML = "لا توجد صورة";
-        return;
-      }
+      if (!val) { box.innerHTML = "لا توجد صورة"; return; }
       box.innerHTML = `<img src="${val}" alt="preview" onerror="this.parentElement.innerHTML='تعذر تحميل الصورة'" />`;
     }
 
@@ -484,10 +262,8 @@
     }
 
     function saveApiSettings() {
-      const url = document.getElementById("apiBaseUrl").value.trim().replace(/\/+$/, "");
-      const key = document.getElementById("apiKey").value.trim();
-      localStorage.setItem(LS_API_URL, url);
-      localStorage.setItem(LS_API_KEY, key);
+      localStorage.setItem(LS_API_URL, document.getElementById("apiBaseUrl").value.trim().replace(/\/+$/, ""));
+      localStorage.setItem(LS_API_KEY, document.getElementById("apiKey").value.trim());
       loadConfigFromBot();
     }
 
@@ -497,25 +273,22 @@
       document.getElementById("chat_filter_enabled").checked = !!currentConfig.chat_filter_enabled;
       document.getElementById("enforce_rules_gate").checked = !!currentConfig.enforce_rules_gate;
       document.getElementById("auto_send_streamer_card").checked = !!currentConfig.auto_send_streamer_card;
-
       document.getElementById("security_punishment").value = currentConfig.security_punishment || "strip_roles";
       document.getElementById("mute_minutes").value = currentConfig.mute_minutes || 30;
       document.getElementById("target_tag").value = currentConfig.target_tag || "dee";
       document.getElementById("ticket_stage_hours").value = currentConfig.ticket_stage_hours || 24;
 
-      const imgFields = [
+      [
         ["banner_image_url", "prev_welcome"],
         ["accounts_banner_url", "prev_accounts"],
         ["streamer_card_image_url", "prev_streamer"],
         ["ticket_panel_banner_url", "prev_tpanel"],
         ["ticket_open_banner_url", "prev_topen"]
-      ];
-      imgFields.forEach(([id, prevId]) => {
+      ].forEach(([id, prevId]) => {
         const el = document.getElementById(id);
         el.value = currentConfig[id] || "";
         updatePreview(el, prevId);
       });
-
       renderSavedPanels();
     }
 
@@ -540,64 +313,52 @@
 
     async function loadConfigFromBot() {
       const { url } = getApiCreds();
-      if (!url) {
-        setConnStatus(false, "أدخل رابط API في تبويب الاتصال");
-        return;
-      }
+      if (!url) { setConnStatus(false, "أدخل رابط API في تبويب الاتصال"); return; }
       try {
         const res = await fetch(`${url}/api/config`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         fillFormFromConfig(data);
         setConnStatus(true, "متصل بالبوت ✅");
-        showToast("تم جلب الإعدادات من البوت بنجاح");
+        showToast("تم جلب الإعدادات من البوت");
       } catch (err) {
         setConnStatus(false, "فشل الاتصال بالبوت");
-        showToast("تعذر الاتصال بالبوت: " + err.message, true);
+        showToast("تعذر الاتصال: " + err.message, true);
       }
     }
 
     async function saveConfigToBot() {
       const { url, key } = getApiCreds();
-      if (!url || !key) {
-        showToast("أدخل رابط الـ API وكلمة المرور في تبويب الاتصال أولاً", true);
-        return;
-      }
-      const payload = collectConfigFromForm();
+      if (!url || !key) { showToast("أدخل رابط API وكلمة المرور أولاً", true); return; }
       try {
         const res = await fetch(`${url}/api/config`, {
           method: "POST",
           headers: { "Content-Type": "application/json", "X-Dashboard-Key": key },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(collectConfigFromForm())
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-        fillFormFromConfig(data.config || payload);
-        showToast("✅ تم حفظ الإعدادات والصور في البوت بشكل دائم");
+        fillFormFromConfig(data.config);
+        showToast("✅ تم الحفظ في البوت بشكل دائم");
       } catch (err) {
         showToast("فشل الحفظ: " + err.message, true);
       }
     }
 
     function addButtonRow(btn = { label: "", url: "", emoji: "" }) {
-      const container = document.getElementById("buttonsContainer");
       const row = document.createElement("div");
       row.className = "link-item";
       row.innerHTML = `
-        <input type="text" class="b-label" placeholder="اسم الزر (مثال: تيك توك)" value="${btn.label || ""}" />
+        <input type="text" class="b-label" placeholder="اسم الزر" value="${btn.label || ""}" />
         <input type="url" class="b-url" placeholder="https://..." value="${btn.url || ""}" />
         <input type="text" class="b-emoji" placeholder="إيموجي" value="${btn.emoji || ""}" />
         <button class="btn btn-danger" onclick="this.parentElement.remove()">حذف</button>
       `;
-      container.appendChild(row);
+      document.getElementById("buttonsContainer").appendChild(row);
     }
 
     function resetPanelForm() {
-      document.getElementById("cp_id").value = "";
-      document.getElementById("cp_title").value = "";
-      document.getElementById("cp_channel_id").value = "";
-      document.getElementById("cp_image_url").value = "";
-      document.getElementById("cp_text").value = "";
+      ["cp_id", "cp_title", "cp_channel_id", "cp_image_url", "cp_text"].forEach(id => document.getElementById(id).value = "");
       document.getElementById("prev_cp").innerHTML = "معاينة صورة اللوحة";
       document.getElementById("buttonsContainer").innerHTML = "";
       addButtonRow();
@@ -606,20 +367,16 @@
     function renderSavedPanels() {
       const list = document.getElementById("savedPanelsList");
       const panels = Array.isArray(currentConfig.custom_panels) ? currentConfig.custom_panels : [];
-      if (!panels.length) {
-        list.innerHTML = '<p style="color: var(--muted);">لا توجد لوحات محفوظة بعد.</p>';
-        return;
-      }
+      if (!panels.length) { list.innerHTML = '<p style="color: var(--muted);">لا توجد لوحات محفوظة بعد.</p>'; return; }
       list.innerHTML = panels.map(p => `
         <div class="saved-panel-item">
           <div>
             <strong>${p.title || "لوحة بدون عنوان"}</strong>
-            <div style="color: var(--muted); font-size: 0.85rem;">
-              الروم: <code>${p.channel_id}</code> | الأزرار: <code>${(p.buttons || []).length}</code>
-            </div>
+            <div style="color: var(--muted); font-size: 0.85rem;">الروم: <code>${p.channel_id}</code> | الأزرار: <code>${(p.buttons || []).length}</code></div>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn btn-secondary" onclick='editSavedPanel(${JSON.stringify(p.id)})'>تعديل</button>
+            <button class="btn btn-secondary" onclick="editSavedPanel('${p.id}')">تعديل</button>
+            <button class="btn btn-danger" onclick="deleteSavedPanel('${p.id}')">حذف</button>
           </div>
         </div>
       `).join("");
@@ -639,13 +396,27 @@
       if (!(p.buttons || []).length) addButtonRow();
     }
 
+    async function deleteSavedPanel(id) {
+      const { url, key } = getApiCreds();
+      if (!url || !key) { showToast("أدخل رابط API وكلمة المرور أولاً", true); return; }
+      try {
+        const res = await fetch(`${url}/api/panels/delete`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Dashboard-Key": key },
+          body: JSON.stringify({ id })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        fillFormFromConfig(data.config);
+        showToast("تم حذف اللوحة من الحفظ");
+      } catch (err) {
+        showToast("فشل الحذف: " + err.message, true);
+      }
+    }
+
     async function saveAndPublishPanel() {
       const { url, key } = getApiCreds();
-      if (!url || !key) {
-        showToast("أدخل رابط الـ API وكلمة المرور في تبويب الاتصال أولاً", true);
-        return;
-      }
-
+      if (!url || !key) { showToast("أدخل رابط API وكلمة المرور أولاً", true); return; }
       const buttons = Array.from(document.querySelectorAll("#buttonsContainer .link-item")).map(r => ({
         label: r.querySelector(".b-label").value.trim(),
         url: r.querySelector(".b-url").value.trim(),
@@ -660,11 +431,7 @@
         text: document.getElementById("cp_text").value.trim(),
         buttons
       };
-
-      if (!panelPayload.channel_id) {
-        showToast("أدخل آيدي الروم (Channel ID)", true);
-        return;
-      }
+      if (!panelPayload.channel_id) { showToast("أدخل آيدي الروم", true); return; }
 
       try {
         const res = await fetch(`${url}/api/panels/publish`, {
@@ -675,13 +442,12 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
         if (data.config) fillFormFromConfig(data.config);
-        showToast("✅ تم حفظ اللوحة ونشرها في الروم بنجاح");
+        showToast("✅ تم حفظ اللوحة ونشرها في الروم");
       } catch (err) {
-        showToast("فشل النشر (تأكد من إضافة endpoint /api/panels/publish في bot.py): " + err.message, true);
+        showToast("فشل النشر: " + err.message, true);
       }
     }
 
-    // تهيئة الصفحة عند الفتح
     document.getElementById("apiBaseUrl").value = localStorage.getItem(LS_API_URL) || "";
     document.getElementById("apiKey").value = localStorage.getItem(LS_API_KEY) || "";
     addButtonRow();
