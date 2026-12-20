@@ -1,22 +1,6 @@
 {
   "custom_panels": [
     {
-      "id": "panel_1797785868092",
-      "message_id": "",
-      "title": "تست",
-      "channel_id": "1584238059749122180",
-      "image_url": "https://cdn.discordapp.com/attachments/1568482877321117776/1582562742328631376/46c7cf9446736c8e.jpeg?ex=6b2922a8&is=6b27d128&hm=e2eb8cec8baf4f792996d14bd1ea48044a2d0351085879e6f5460d8f2ec7d483&",
-      "text": "ثبثبثبييييي",
-      "buttons": [
-        {
-          "label": "ثببثبث",
-          "url": "https://discord.com/channels/1575951197075152906/1584238059749122180/1584240490684096694",
-          "emoji": "🇸🇦"
-        }
-      ],
-      "updated_at": 1797788810408
-    },
-    {
       "id": "panel_1797788835174",
       "message_id": "",
       "title": "تست",
@@ -27,6 +11,7 @@
       "updated_at": 1797788835174
     }
   ],
+  "pending_ticket_actions": [],
   "security_enabled": true,
   "chat_filter_enabled": true,
   "enforce_rules_gate": false,
@@ -39,5 +24,28 @@
   "accounts_banner_url": "",
   "streamer_card_image_url": "",
   "ticket_panel_banner_url": "",
-  "ticket_open_banner_url": ""
+  "ticket_open_banner_url": "",
+  "auto_setup_logs": false,
+  "security_action_limit": 4,
+  "security_window_seconds": 10,
+  "escalate_to_ban_after": 0,
+  "bad_words": [],
+  "staff_role_ids": [],
+  "streamer_card_button_label": "",
+  "streamer_card_button_emoji": "",
+  "accounts_channel_name_keyword": "",
+  "streamer_card_text": "",
+  "accounts_message_text": "",
+  "welcome_channel_id": null,
+  "rules_channel_id": null,
+  "invites_log_channel_id": null,
+  "member_role_id": null,
+  "auto_role_id": null,
+  "ticket_category_id": null,
+  "rating_log_channel_id": null,
+  "transcript_log_channel_id": null,
+  "ticket_card_target_channel_id": null,
+  "streamer_card_channel_id": null,
+  "streamer_card_target_channel_id": null,
+  "accounts_channel_id": null
 }
