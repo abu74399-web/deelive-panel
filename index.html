@@ -24,7 +24,7 @@
       min-height: 100vh;
       padding: 20px;
     }
-    .container { max-width: 1120px; margin: 0 auto; }
+    .container { max-width: 1180px; margin: 0 auto; }
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px;
       padding: 20px 24px; background: var(--bg-card); border: 1px solid var(--border);
@@ -52,14 +52,21 @@
       border-radius: 16px; padding: 22px; margin-bottom: 18px;
     }
     .card h2 { font-size: 1.15rem; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat-box { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .stat-box .num { font-size: 1.4rem; font-weight: 700; color: #7cc4ff; }
+    .stat-box .lbl { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
     label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
     input, select, textarea {
       width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--bg-input); color: var(--text); font-size: 0.95rem; outline: none;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--blue); }
-    textarea { min-height: 90px; resize: vertical; }
+    .img-input-row { display: flex; gap: 8px; align-items: center; }
+    .file-btn {
+      padding: 10px 12px; border-radius: 10px; background: #1a2740; border: 1px solid var(--border);
+      color: #fff; cursor: pointer; white-space: nowrap; font-size: 0.85rem;
+    }
     .toggle-row {
       display: flex; justify-content: space-between; align-items: center;
       padding: 12px 14px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px;
@@ -82,11 +89,23 @@
     .btn-secondary { background: #1a2740; color: #fff; border: 1px solid var(--border); }
     .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     .link-item { display: grid; grid-template-columns: 1fr 2fr 90px auto; gap: 8px; margin-bottom: 8px; align-items: center; }
-    @media (max-width: 700px) { .link-item { grid-template-columns: 1fr; } }
     .saved-panel-item {
       background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px;
       padding: 14px; margin-bottom: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     }
+    .tickets-layout { display: grid; grid-template-columns: 340px 1fr; gap: 16px; }
+    @media (max-width: 850px) { .tickets-layout { grid-template-columns: 1fr; } }
+    .ticket-card {
+      padding: 12px; border-radius: 12px; background: var(--bg-input); border: 1px solid var(--border);
+      margin-bottom: 10px; cursor: pointer;
+    }
+    .ticket-card.active { border-color: var(--blue); box-shadow: 0 0 12px var(--blue-glow); }
+    .chat-box {
+      background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; min-height: 360px; max-height: 540px; overflow-y: auto;
+    }
+    .msg-item { padding: 10px 12px; border-radius: 10px; background: #0e1628; border: 1px solid var(--border); margin-bottom: 10px; }
+    .msg-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
     .toast {
       position: fixed; bottom: 20px; left: 20px; background: #101b30; color: #fff;
       border: 1px solid var(--blue); padding: 12px 18px; border-radius: 12px; display: none; z-index: 999;
@@ -98,7 +117,7 @@
     <header>
       <div class="brand">
         <h1>🎛️ deeLive Studio — لوحة التحكم الكاملة</h1>
-        <p>أي تعديل هنا يُحفظ مباشرة في <code>panel_config.json</code> على GitHub عبر Cloudflare Worker</p>
+        <p>إعدادات البوت، الصور (من الجهاز أو رابط)، اللوحات المخصصة، وقراءة التذاكر المباشرة</p>
       </div>
       <div id="connStatus" class="status-badge">غير متصل</div>
     </header>
@@ -106,8 +125,9 @@
     <div class="tabs">
       <button class="tab-btn active" onclick="openTab('settingsTab', this)">⚙️ إعدادات البوت والحماية</button>
       <button class="tab-btn" onclick="openTab('imagesTab', this)">🖼️ الصور والبنرات</button>
-      <button class="tab-btn" onclick="openTab('panelsTab', this)">🧩 منشئ اللوحات (مثل حساباتنا)</button>
-      <button class="tab-btn" onclick="openTab('apiTab', this)">🔌 تسجيل الدخول / الاتصال</button>
+      <button class="tab-btn" onclick="openTab('panelsTab', this)">🧩 منشئ اللوحات</button>
+      <button class="tab-btn" onclick="openTab('ticketsTab', this)">🎫 التذاكر المباشرة</button>
+      <button class="tab-btn" onclick="openTab('apiTab', this)">🔌 الاتصال</button>
     </div>
 
     <section id="settingsTab" class="panel-section active">
@@ -141,31 +161,46 @@
 
     <section id="imagesTab" class="panel-section">
       <div class="card">
-        <h2>🖼️ إدارة صور وبنرات الأوامر</h2>
+        <h2>🖼️ إدارة صور وبنرات الأوامر (رابط أو من الجهاز)</h2>
         <div class="grid">
           <div>
             <label>بنر الترحيب</label>
-            <input type="url" id="banner_image_url" oninput="updatePreview(this, 'prev_welcome')" />
+            <div class="img-input-row">
+              <input type="text" id="banner_image_url" placeholder="https://..." oninput="updatePreview(this, 'prev_welcome')" />
+              <label class="file-btn">📁 جهاز<input type="file" accept="image/*" hidden onchange="handleLocalImage(this, 'banner_image_url', 'prev_welcome')" /></label>
+            </div>
             <div class="img-preview-box" id="prev_welcome">لا توجد صورة</div>
           </div>
           <div>
             <label>بنر حساباتنا</label>
-            <input type="url" id="accounts_banner_url" oninput="updatePreview(this, 'prev_accounts')" />
+            <div class="img-input-row">
+              <input type="text" id="accounts_banner_url" placeholder="https://..." oninput="updatePreview(this, 'prev_accounts')" />
+              <label class="file-btn">📁 جهاز<input type="file" accept="image/*" hidden onchange="handleLocalImage(this, 'accounts_banner_url', 'prev_accounts')" /></label>
+            </div>
             <div class="img-preview-box" id="prev_accounts">لا توجد صورة</div>
           </div>
           <div>
             <label>صورة بطاقة الستريمر</label>
-            <input type="url" id="streamer_card_image_url" oninput="updatePreview(this, 'prev_streamer')" />
+            <div class="img-input-row">
+              <input type="text" id="streamer_card_image_url" placeholder="https://..." oninput="updatePreview(this, 'prev_streamer')" />
+              <label class="file-btn">📁 جهاز<input type="file" accept="image/*" hidden onchange="handleLocalImage(this, 'streamer_card_image_url', 'prev_streamer')" /></label>
+            </div>
             <div class="img-preview-box" id="prev_streamer">لا توجد صورة</div>
           </div>
           <div>
             <label>بنر لوحة التذاكر</label>
-            <input type="url" id="ticket_panel_banner_url" oninput="updatePreview(this, 'prev_tpanel')" />
+            <div class="img-input-row">
+              <input type="text" id="ticket_panel_banner_url" placeholder="https://..." oninput="updatePreview(this, 'prev_tpanel')" />
+              <label class="file-btn">📁 جهاز<input type="file" accept="image/*" hidden onchange="handleLocalImage(this, 'ticket_panel_banner_url', 'prev_tpanel')" /></label>
+            </div>
             <div class="img-preview-box" id="prev_tpanel">لا توجد صورة</div>
           </div>
           <div>
             <label>بنر داخل التذكرة</label>
-            <input type="url" id="ticket_open_banner_url" oninput="updatePreview(this, 'prev_topen')" />
+            <div class="img-input-row">
+              <input type="text" id="ticket_open_banner_url" placeholder="https://..." oninput="updatePreview(this, 'prev_topen')" />
+              <label class="file-btn">📁 جهاز<input type="file" accept="image/*" hidden onchange="handleLocalImage(this, 'ticket_open_banner_url', 'prev_topen')" /></label>
+            </div>
             <div class="img-preview-box" id="prev_topen">لا توجد صورة</div>
           </div>
         </div>
@@ -177,17 +212,20 @@
 
     <section id="panelsTab" class="panel-section">
       <div class="card">
-        <h2>➕ إنشاء أو تعديل لوحة مخصصة (مثل حساباتنا)</h2>
+        <h2>➕ إنشاء أو تعديل لوحة مخصصة</h2>
         <input type="hidden" id="cp_id" />
         <div class="grid">
           <div><label>العنوان</label><input type="text" id="cp_title" placeholder="حساباتنا الرسمية" /></div>
           <div><label>آيدي الروم (Channel ID)</label><input type="text" id="cp_channel_id" placeholder="1575951198027251782" /></div>
-          <div><label>رابط الصورة / البنر</label><input type="url" id="cp_image_url" oninput="updatePreview(this, 'prev_cp')" /></div>
+          <div>
+            <label>الصورة (رابط أو من الجهاز)</label>
+            <div class="img-input-row">
+              <input type="text" id="cp_image_url" placeholder="https://..." oninput="updatePreview(this, 'prev_cp')" />
+              <label class="file-btn">📁 جهاز<input type="file" accept="image/*" hidden onchange="handleLocalImage(this, 'cp_image_url', 'prev_cp')" /></label>
+            </div>
+          </div>
         </div>
-        <div style="margin-top: 12px;">
-          <label>النص فوق الأزرار</label>
-          <textarea id="cp_text"></textarea>
-        </div>
+        <div style="margin-top: 12px;"><label>النص فوق الأزرار</label><textarea id="cp_text"></textarea></div>
         <div class="img-preview-box" id="prev_cp" style="margin-top: 12px;">معاينة صورة اللوحة</div>
         <div style="margin-top: 18px;">
           <label>الأزرار والروابط تحت الرسالة</label>
@@ -195,14 +233,44 @@
           <button class="btn btn-secondary" style="margin-top: 8px;" onclick="addButtonRow()">➕ إضافة زر رابط</button>
         </div>
         <div class="btn-row">
-          <button class="btn btn-success" onclick="saveAndQueuePanel(this)">💾 حفظ اللوحة في الإعدادات</button>
+          <button class="btn btn-success" onclick="saveAndQueuePanel(this)">💾 حفظ اللوحة</button>
           <button class="btn btn-secondary" onclick="resetPanelForm()">🧹 مسح النموذج</button>
         </div>
       </div>
-
       <div class="card">
         <h2>📚 اللوحات المحفوظة</h2>
         <div id="savedPanelsList"><p style="color: var(--muted);">لا توجد لوحات محفوظة بعد.</p></div>
+      </div>
+    </section>
+
+    <section id="ticketsTab" class="panel-section">
+      <div class="card">
+        <div class="stats-row">
+          <div class="stat-box"><div class="num" id="statOpenTickets">0</div><div class="lbl">تذاكر مفتوحة</div></div>
+          <div class="stat-box"><div class="num" id="statClosedTickets">0</div><div class="lbl">تذاكر مغلقة</div></div>
+          <div class="stat-box"><div class="num" id="statTotalTickets">0</div><div class="lbl">الإجمالي في اللقطة</div></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+          <h2 style="margin:0; border:0; padding:0;">🎫 التذاكر المباشرة وقراءة الرسائل</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <input type="text" id="ticketSearch" style="width:170px;" placeholder="بحث برقم أو عضو..." oninput="renderTicketsList()" />
+            <select id="ticketFilter" style="width:auto;" onchange="renderTicketsList()">
+              <option value="all">الكل</option>
+              <option value="open">المفتوحة</option>
+              <option value="closed">المغلقة</option>
+            </select>
+            <input type="text" id="ticketsSnapshotUrl" style="width:280px;" placeholder="رابط tickets_live_snapshot.json (raw)" />
+            <button class="btn btn-primary" onclick="loadTicketsSnapshot()">🔄 جلب التذاكر</button>
+            <button class="btn btn-secondary" id="autoRefreshBtn" onclick="toggleAutoRefresh()">⏱️ تلقائي: إيقاف</button>
+          </div>
+        </div>
+        <div class="tickets-layout">
+          <div id="ticketsList"></div>
+          <div>
+            <h3 id="selectedTicketHeader" style="margin-bottom:10px; color:var(--muted);">اختر تذكرة لقراءة رسائلها</h3>
+            <div id="ticketMessagesBox" class="chat-box">لا توجد رسائل معروضة.</div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -210,14 +278,8 @@
       <div class="card">
         <h2>🔌 الاتصال بـ Cloudflare Worker</h2>
         <div class="grid">
-          <div>
-            <label>رابط الـ Worker</label>
-            <input type="url" id="workerUrl" value="https://deelive-panel-api.abu74399.workers.dev" />
-          </div>
-          <div>
-            <label>كلمة المرور (PANEL_PASSWORD)</label>
-            <input type="password" id="panelKey" placeholder="أدخل كلمة المرور" autocomplete="off" />
-          </div>
+          <div><label>رابط الـ Worker</label><input type="url" id="workerUrl" value="https://deelive-panel-api.abu74399.workers.dev" /></div>
+          <div><label>كلمة المرور (PANEL_PASSWORD)</label><input type="password" id="panelKey" placeholder="أدخل كلمة المرور" autocomplete="off" /></div>
         </div>
         <div class="btn-row">
           <button class="btn btn-primary" onclick="connectWorker()">✅ دخول وجلب الإعدادات</button>
@@ -231,17 +293,35 @@
 
   <script>
     const DEFAULT_WORKER_URL = "https://deelive-panel-api.abu74399.workers.dev";
+    const DEFAULT_SNAPSHOT_URL = "https://raw.githubusercontent.com/abu74399-web/deelive-panel/main/tickets_live_snapshot.json";
     const SS_WORKER_URL = "deelive_worker_url";
     const SS_PANEL_KEY = "deelive_panel_key";
     let currentConfig = { custom_panels: [] };
+    let ticketsData = { open: [], closed: [] };
+    let selectedTicketId = null;
     let isSaving = false;
+    let autoRefreshTimer = null;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function isSafeUrl(url) {
+      return /^https?:\/\//i.test(url) || /^data:image\/(png|jpe?g|webp|gif);base64,/i.test(url);
+    }
 
     function showToast(msg, isError = false) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.style.borderColor = isError ? "#e74c3c" : "#0074D9";
       t.style.display = "block";
-      setTimeout(() => { t.style.display = "none"; }, 3500);
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => { t.style.display = "none"; }, 3500);
     }
 
     function openTab(tabId, btn) {
@@ -254,8 +334,31 @@
     function updatePreview(inputEl, boxId) {
       const box = document.getElementById(boxId);
       const val = (inputEl.value || "").trim();
-      if (!val) { box.innerHTML = "لا توجد صورة"; return; }
-      box.innerHTML = `<img src="${val}" alt="preview" onerror="this.parentElement.innerHTML='تعذر تحميل الصورة'" />`;
+      if (!val) { box.textContent = "لا توجد صورة"; return; }
+      if (!isSafeUrl(val)) { box.textContent = "رابط غير صالح"; return; }
+      const img = document.createElement("img");
+      img.src = val;
+      img.alt = "preview";
+      img.onerror = () => { box.textContent = "تعذر تحميل الصورة"; };
+      box.replaceChildren(img);
+    }
+
+    function handleLocalImage(fileInput, targetInputId, prevId) {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024) {
+        showToast("حجم الصورة كبير؛ يُفضل أقل من 2MB", true);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || "");
+        const el = document.getElementById(targetInputId);
+        el.value = dataUrl;
+        updatePreview(el, prevId);
+        showToast("تم تحميل الصورة للمعاينة؛ لظهورها في Embed ديسكورد استخدم رابط https://");
+      };
+      reader.readAsDataURL(file);
     }
 
     function decodeBase64Utf8(b64) {
@@ -292,7 +395,6 @@
       sessionStorage.removeItem(SS_PANEL_KEY);
       document.getElementById("panelKey").value = "";
       setConnStatus(false, "تم تسجيل الخروج");
-      showToast("تم مسح كلمة المرور من الجلسة");
     }
 
     function fillFormFromConfig(cfg) {
@@ -305,7 +407,6 @@
       document.getElementById("mute_minutes").value = currentConfig.mute_minutes || 30;
       document.getElementById("target_tag").value = currentConfig.target_tag || "dee";
       document.getElementById("ticket_stage_hours").value = currentConfig.ticket_stage_hours || 24;
-
       [
         ["banner_image_url", "prev_welcome"],
         ["accounts_banner_url", "prev_accounts"],
@@ -341,23 +442,14 @@
 
     async function loadConfigFromGitHub() {
       const { url, key } = getCreds();
-      if (!key) {
-        setConnStatus(false, "أدخل كلمة المرور في تبويب الاتصال");
-        openTab("apiTab", document.querySelectorAll(".tab-btn")[3]);
-        return;
-      }
+      if (!key) { setConnStatus(false, "أدخل كلمة المرور"); return; }
       try {
-        const res = await fetch(url, {
-          method: "GET",
-          headers: { "X-Panel-Key": key },
-          cache: "no-store"
-        });
+        const res = await fetch(url, { method: "GET", headers: { "X-Panel-Key": key }, cache: "no-store" });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-        const parsed = JSON.parse(decodeBase64Utf8(data.content));
-        fillFormFromConfig(parsed);
-        setConnStatus(true, "متصل عبر Cloudflare Worker ✅");
-        showToast("تم جلب panel_config.json بنجاح");
+        fillFormFromConfig(JSON.parse(decodeBase64Utf8(data.content)));
+        setConnStatus(true, "متصل ✅");
+        showToast("تم جلب الإعدادات");
       } catch (err) {
         setConnStatus(false, "فشل الاتصال");
         showToast("تعذر الجلب: " + err.message, true);
@@ -367,7 +459,7 @@
     async function saveConfigToGitHub(overrideCfg = null, btnEl = null) {
       if (isSaving) return;
       const { url, key } = getCreds();
-      if (!key) { showToast("أدخل PANEL_PASSWORD في تبويب الاتصال أولاً", true); return; }
+      if (!key) { showToast("أدخل PANEL_PASSWORD أولاً", true); return; }
       const cfg = overrideCfg || collectConfigFromForm();
       isSaving = true;
       const oldText = btnEl ? btnEl.textContent : "";
@@ -381,7 +473,7 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
         fillFormFromConfig(cfg);
-        showToast("✅ تم الحفظ! جاري المزامنة مع البوت... Commit: " + (data.commit?.sha || "").slice(0, 7));
+        showToast("✅ تم الحفظ في GitHub");
       } catch (err) {
         showToast("فشل الحفظ: " + err.message, true);
       } finally {
@@ -394,9 +486,9 @@
       const row = document.createElement("div");
       row.className = "link-item";
       row.innerHTML = `
-        <input type="text" class="b-label" placeholder="اسم الزر" value="${btn.label || ""}" />
-        <input type="url" class="b-url" placeholder="https://..." value="${btn.url || ""}" />
-        <input type="text" class="b-emoji" placeholder="إيموجي" value="${btn.emoji || ""}" />
+        <input type="text" class="b-label" placeholder="اسم الزر" value="${escapeHtml(btn.label || "")}" />
+        <input type="url" class="b-url" placeholder="https://..." value="${escapeHtml(btn.url || "")}" />
+        <input type="text" class="b-emoji" placeholder="إيموجي" value="${escapeHtml(btn.emoji || "")}" />
         <button class="btn btn-danger" onclick="this.parentElement.remove()">حذف</button>
       `;
       document.getElementById("buttonsContainer").appendChild(row);
@@ -404,7 +496,7 @@
 
     function resetPanelForm() {
       ["cp_id", "cp_title", "cp_channel_id", "cp_image_url", "cp_text"].forEach(id => document.getElementById(id).value = "");
-      document.getElementById("prev_cp").innerHTML = "معاينة صورة اللوحة";
+      document.getElementById("prev_cp").textContent = "معاينة صورة اللوحة";
       document.getElementById("buttonsContainer").innerHTML = "";
       addButtonRow();
     }
@@ -416,12 +508,12 @@
       list.innerHTML = panels.map(p => `
         <div class="saved-panel-item">
           <div>
-            <strong>${p.title || "لوحة بدون عنوان"}</strong>
-            <div style="color: var(--muted); font-size: 0.85rem;">الروم: <code>${p.channel_id}</code> | الأزرار: <code>${(p.buttons || []).length}</code></div>
+            <strong>${escapeHtml(p.title || "لوحة بدون عنوان")}</strong>
+            <div style="color: var(--muted); font-size: 0.85rem;">الروم: <code>${escapeHtml(p.channel_id)}</code> | الأزرار: <code>${(p.buttons || []).length}</code></div>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn btn-secondary" onclick="editSavedPanel('${p.id}')">تعديل</button>
-            <button class="btn btn-danger" onclick="deleteSavedPanel('${p.id}', this)">حذف</button>
+            <button class="btn btn-secondary" onclick="editSavedPanel('${escapeHtml(p.id)}')">تعديل</button>
+            <button class="btn btn-danger" onclick="deleteSavedPanel('${escapeHtml(p.id)}', this)">حذف</button>
           </div>
         </div>
       `).join("");
@@ -453,10 +545,8 @@
         url: r.querySelector(".b-url").value.trim(),
         emoji: r.querySelector(".b-emoji").value.trim()
       })).filter(b => b.label && b.url);
-
       const panelId = document.getElementById("cp_id").value || ("panel_" + Date.now());
       const existingPanel = (currentConfig.custom_panels || []).find(x => x.id === panelId);
-
       const panelPayload = {
         id: panelId,
         message_id: existingPanel?.message_id || "",
@@ -468,7 +558,6 @@
         updated_at: Date.now()
       };
       if (!panelPayload.channel_id) { showToast("أدخل آيدي الروم", true); return; }
-
       const cfg = collectConfigFromForm();
       const panels = Array.isArray(cfg.custom_panels) ? [...cfg.custom_panels] : [];
       const idx = panels.findIndex(x => x.id === panelPayload.id);
@@ -476,13 +565,92 @@
       else panels.push(panelPayload);
       cfg.custom_panels = panels;
       document.getElementById("cp_id").value = panelPayload.id;
-
       await saveConfigToGitHub(cfg, btnEl);
     }
 
+    function updateTicketStats() {
+      const openCount = (ticketsData.open || []).length;
+      const closedCount = (ticketsData.closed || []).length;
+      document.getElementById("statOpenTickets").textContent = openCount;
+      document.getElementById("statClosedTickets").textContent = closedCount;
+      document.getElementById("statTotalTickets").textContent = openCount + closedCount;
+    }
+
+    async function loadTicketsSnapshot(silent = false) {
+      const rawUrl = (document.getElementById("ticketsSnapshotUrl").value || DEFAULT_SNAPSHOT_URL).trim();
+      const sep = rawUrl.includes("?") ? "&" : "?";
+      try {
+        const res = await fetch(`${rawUrl}${sep}t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        ticketsData = await res.json();
+        updateTicketStats();
+        renderTicketsList();
+        if (!silent) showToast("تم تحديث التذاكر");
+      } catch (err) {
+        if (!silent) showToast("تعذر جلب التذاكر: " + err.message, true);
+      }
+    }
+
+    function toggleAutoRefresh() {
+      const btn = document.getElementById("autoRefreshBtn");
+      if (autoRefreshTimer) {
+        clearInterval(autoRefreshTimer);
+        autoRefreshTimer = null;
+        btn.textContent = "⏱️ تلقائي: إيقاف";
+      } else {
+        autoRefreshTimer = setInterval(() => loadTicketsSnapshot(true), 15000);
+        btn.textContent = "⏱️ تلقائي: تشغيل";
+        loadTicketsSnapshot(true);
+      }
+    }
+
+    function renderTicketsList() {
+      const filter = document.getElementById("ticketFilter").value;
+      const q = (document.getElementById("ticketSearch").value || "").trim().toLowerCase();
+      const items = [];
+      if (filter === "all" || filter === "open") (ticketsData.open || []).forEach(t => items.push({ ...t, state: "open" }));
+      if (filter === "all" || filter === "closed") (ticketsData.closed || []).forEach(t => items.push({ ...t, state: "closed" }));
+      const filtered = q ? items.filter(t =>
+        String(t.ticket_code || "").toLowerCase().includes(q) ||
+        String(t.owner_name || "").toLowerCase().includes(q) ||
+        String(t.owner_id || "").toLowerCase().includes(q)
+      ) : items;
+
+      const box = document.getElementById("ticketsList");
+      if (!filtered.length) { box.innerHTML = '<p style="color:var(--muted);">لا توجد تذاكر مطابقة.</p>'; return; }
+      box.innerHTML = filtered.map(t => `
+        <div class="ticket-card ${selectedTicketId === t.channel_id ? "active" : ""}" onclick="selectTicket('${escapeHtml(t.channel_id)}', '${t.state}')">
+          <strong>${t.state === "open" ? "🟢" : "🔒"} ${escapeHtml(t.ticket_code)}</strong>
+          <div style="font-size:0.82rem; color:var(--muted);">${escapeHtml(t.ticket_type)} — ${escapeHtml(t.owner_name || t.owner_id)}</div>
+        </div>
+      `).join("");
+    }
+
+    function selectTicket(channelId, state) {
+      selectedTicketId = channelId;
+      renderTicketsList();
+      const list = state === "open" ? (ticketsData.open || []) : (ticketsData.closed || []);
+      const t = list.find(x => String(x.channel_id) === String(channelId));
+      const msgBox = document.getElementById("ticketMessagesBox");
+      const hdr = document.getElementById("selectedTicketHeader");
+      if (!t) return;
+      hdr.textContent = `تذكرة ${t.ticket_code} (${state === "open" ? "مفتوحة" : "مغلقة"}) — ${t.owner_name || t.owner_id}`;
+      const msgs = t.messages || [];
+      if (!msgs.length) { msgBox.innerHTML = '<p style="color:var(--muted);">لا توجد رسائل محفوظة في اللقطة.</p>'; return; }
+      msgBox.innerHTML = msgs.map(m => `
+        <div class="msg-item">
+          <div class="msg-meta"><strong>${escapeHtml(m.author)}</strong> • ${escapeHtml(new Date(m.timestamp).toLocaleString("ar-SA"))}</div>
+          <div>${escapeHtml(m.content || "")}</div>
+        </div>
+      `).join("");
+    }
+
     document.getElementById("workerUrl").value = sessionStorage.getItem(SS_WORKER_URL) || DEFAULT_WORKER_URL;
+    document.getElementById("ticketsSnapshotUrl").value = DEFAULT_SNAPSHOT_URL;
     addButtonRow();
+    updateTicketStats();
     if (sessionStorage.getItem(SS_PANEL_KEY)) loadConfigFromGitHub();
+    loadTicketsSnapshot(true);
   </script>
 </body>
 </html>
