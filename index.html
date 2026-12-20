@@ -444,8 +444,12 @@
         emoji: r.querySelector(".b-emoji").value.trim()
       })).filter(b => b.label && b.url);
 
+      const panelId = document.getElementById("cp_id").value || ("panel_" + Date.now());
+      const existingPanel = (currentConfig.custom_panels || []).find(x => x.id === panelId);
+
       const panelPayload = {
-        id: document.getElementById("cp_id").value || ("panel_" + Date.now()),
+        id: panelId,
+        message_id: existingPanel?.message_id || "",
         title: document.getElementById("cp_title").value.trim(),
         channel_id: document.getElementById("cp_channel_id").value.trim(),
         image_url: document.getElementById("cp_image_url").value.trim(),
