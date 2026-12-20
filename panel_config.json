@@ -1,21 +1,5 @@
 {
-  "custom_panels": [
-    {
-      "id": "accounts_panel",
-      "title": "حساباتنا الرسمية",
-      "channel_id": "1575951198027251782",
-      "image_url": "",
-      "text": "تابع حسابات deeLive Studio الرسمية والمنصات المعتمدة.",
-      "buttons": [
-        {
-          "label": "TikTok",
-          "url": "https://www.tiktok.com/@qxmb",
-          "emoji": "🎵"
-        }
-      ],
-      "updated_at": 1734650000000
-    }
-  ],
+  "custom_panels": [],
   "security_enabled": true,
   "chat_filter_enabled": true,
   "enforce_rules_gate": false,
