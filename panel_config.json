@@ -11,10 +11,10 @@
         {
           "label": "للفوز اضغط هنا",
           "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwQB0mhVfqm6NhbcKPyeNG4EBZecUH9c_PIrsfx4sNqTUeqvUVSftqN4o&s=10",
-          "emoji": ""
+          "emoji": "https://deelive-panel-api.abu74399.workers.dev"
         }
       ],
-      "updated_at": 1797795494786
+      "updated_at": 1797795612506
     }
   ],
   "pending_ticket_actions": [],
