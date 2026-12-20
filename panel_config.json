@@ -7,8 +7,14 @@
       "channel_id": "1584238059749122180",
       "image_url": "https://cdn.discordapp.com/attachments/1568482877321117776/1582562742328631376/46c7cf9446736c8e.jpeg?ex=6b2922a8&is=6b27d128&hm=e2eb8cec8baf4f792996d14bd1ea48044a2d0351085879e6f5460d8f2ec7d483&",
       "text": "ي",
-      "buttons": [],
-      "updated_at": 1797783130084
+      "buttons": [
+        {
+          "label": "ثبثب",
+          "url": "ثبثب",
+          "emoji": ""
+        }
+      ],
+      "updated_at": 1797783206816
     }
   ],
   "security_enabled": true,
