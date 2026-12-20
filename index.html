@@ -75,6 +75,7 @@
       padding: 11px 20px; border: none; border-radius: 10px; font-weight: 600;
       cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
     }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary { background: var(--blue); color: #fff; }
     .btn-success { background: var(--success); color: #051c0e; }
     .btn-danger { background: rgba(231, 76, 60, 0.2); color: #ff8b7d; border: 1px solid rgba(231, 76, 60, 0.4); }
@@ -132,7 +133,7 @@
           <div><label>مهلة خمول التذاكر (ساعة)</label><input type="number" id="ticket_stage_hours" min="1" value="24" /></div>
         </div>
         <div class="btn-row">
-          <button class="btn btn-primary" onclick="saveConfigToGitHub()">💾 حفظ الإعدادات</button>
+          <button class="btn btn-primary" onclick="saveConfigToGitHub(null, this)">💾 حفظ الإعدادات</button>
           <button class="btn btn-secondary" onclick="loadConfigFromGitHub()">🔄 تحديث البيانات</button>
         </div>
       </div>
@@ -169,7 +170,7 @@
           </div>
         </div>
         <div class="btn-row">
-          <button class="btn btn-primary" onclick="saveConfigToGitHub()">💾 حفظ الصور</button>
+          <button class="btn btn-primary" onclick="saveConfigToGitHub(null, this)">💾 حفظ الصور</button>
         </div>
       </div>
     </section>
@@ -194,7 +195,7 @@
           <button class="btn btn-secondary" style="margin-top: 8px;" onclick="addButtonRow()">➕ إضافة زر رابط</button>
         </div>
         <div class="btn-row">
-          <button class="btn btn-success" onclick="saveAndQueuePanel()">💾 حفظ اللوحة في الإعدادات</button>
+          <button class="btn btn-success" onclick="saveAndQueuePanel(this)">💾 حفظ اللوحة في الإعدادات</button>
           <button class="btn btn-secondary" onclick="resetPanelForm()">🧹 مسح النموذج</button>
         </div>
       </div>
@@ -233,6 +234,7 @@
     const SS_WORKER_URL = "deelive_worker_url";
     const SS_PANEL_KEY = "deelive_panel_key";
     let currentConfig = { custom_panels: [] };
+    let isSaving = false;
 
     function showToast(msg, isError = false) {
       const t = document.getElementById("toast");
@@ -347,7 +349,8 @@
       try {
         const res = await fetch(url, {
           method: "GET",
-          headers: { "X-Panel-Key": key }
+          headers: { "X-Panel-Key": key },
+          cache: "no-store"
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
@@ -361,10 +364,14 @@
       }
     }
 
-    async function saveConfigToGitHub(overrideCfg = null) {
+    async function saveConfigToGitHub(overrideCfg = null, btnEl = null) {
+      if (isSaving) return;
       const { url, key } = getCreds();
       if (!key) { showToast("أدخل PANEL_PASSWORD في تبويب الاتصال أولاً", true); return; }
       const cfg = overrideCfg || collectConfigFromForm();
+      isSaving = true;
+      const oldText = btnEl ? btnEl.textContent : "";
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ جاري الحفظ..."; }
       try {
         const res = await fetch(url, {
           method: "PUT",
@@ -374,9 +381,12 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
         fillFormFromConfig(cfg);
-        showToast("✅ تم الحفظ في GitHub! Commit: " + (data.commit?.sha || "").slice(0, 7));
+        showToast("✅ تم الحفظ! جاري المزامنة مع البوت... Commit: " + (data.commit?.sha || "").slice(0, 7));
       } catch (err) {
         showToast("فشل الحفظ: " + err.message, true);
+      } finally {
+        isSaving = false;
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = oldText; }
       }
     }
 
@@ -411,7 +421,7 @@
           </div>
           <div style="display:flex; gap:8px;">
             <button class="btn btn-secondary" onclick="editSavedPanel('${p.id}')">تعديل</button>
-            <button class="btn btn-danger" onclick="deleteSavedPanel('${p.id}')">حذف</button>
+            <button class="btn btn-danger" onclick="deleteSavedPanel('${p.id}', this)">حذف</button>
           </div>
         </div>
       `).join("");
@@ -431,13 +441,13 @@
       if (!(p.buttons || []).length) addButtonRow();
     }
 
-    async function deleteSavedPanel(id) {
+    async function deleteSavedPanel(id, btnEl = null) {
       const cfg = collectConfigFromForm();
       cfg.custom_panels = (cfg.custom_panels || []).filter(x => x.id !== id);
-      await saveConfigToGitHub(cfg);
+      await saveConfigToGitHub(cfg, btnEl);
     }
 
-    async function saveAndQueuePanel() {
+    async function saveAndQueuePanel(btnEl = null) {
       const buttons = Array.from(document.querySelectorAll("#buttonsContainer .link-item")).map(r => ({
         label: r.querySelector(".b-label").value.trim(),
         url: r.querySelector(".b-url").value.trim(),
@@ -465,8 +475,9 @@
       if (idx >= 0) panels[idx] = panelPayload;
       else panels.push(panelPayload);
       cfg.custom_panels = panels;
+      document.getElementById("cp_id").value = panelPayload.id;
 
-      await saveConfigToGitHub(cfg);
+      await saveConfigToGitHub(cfg, btnEl);
     }
 
     document.getElementById("workerUrl").value = sessionStorage.getItem(SS_WORKER_URL) || DEFAULT_WORKER_URL;
