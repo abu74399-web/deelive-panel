@@ -59,6 +59,13 @@
       "action": "close_purchased",
       "text": "",
       "created_at": 1797830478118
+    },
+    {
+      "id": "act_1797830490854",
+      "channel_id": "1584005507339784432",
+      "action": "close_inquiry",
+      "text": "",
+      "created_at": 1797830490854
     }
   ],
   "security_enabled": false,
