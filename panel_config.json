@@ -1,8 +1,21 @@
 {
+  "security_enabled": false,
+  "security_punishment": "strip_roles",
+  "chat_filter_enabled": false,
+  "mute_minutes": 30,
+  "enforce_rules_gate": false,
+  "auto_send_streamer_card": false,
+  "target_tag": "dee",
+  "ticket_stage_hours": 24,
+  "banner_image_url": "",
+  "accounts_banner_url": "",
+  "streamer_card_image_url": "",
+  "ticket_panel_banner_url": "",
+  "ticket_open_banner_url": "",
   "custom_panels": [
     {
       "id": "panel_1797795941332",
-      "message_id": "",
+      "message_id": "1584268521356001400",
       "title": "تست",
       "channel_id": "1584238059749122180",
       "image_url": "https://cdn.discordapp.com/attachments/1568482877321117776/1582562742328631376/46c7cf9446736c8e.jpeg?ex=6b2922a8&is=6b27d128&hm=e2eb8cec8baf4f792996d14bd1ea48044a2d0351085879e6f5460d8f2ec7d483&",
@@ -17,34 +30,13 @@
       "updated_at": 1797796036385
     }
   ],
-  "pending_ticket_actions": [
-    {
-      "id": "act_1797829673189",
-      "channel_id": "1584266372232388659",
-      "action": "reply",
-      "text": "تست",
-      "created_at": 1797829673189
-    },
-    {
-      "id": "act_1797829685691",
-      "channel_id": "1584266372232388659",
-      "action": "claim",
-      "text": "",
-      "created_at": 1797829685691
-    }
-  ],
-  "security_enabled": false,
-  "chat_filter_enabled": false,
-  "enforce_rules_gate": false,
+  "pending_ticket_actions": [],
+  "panel_channel_id": 1578275126636585041,
+  "panel_message_id": 1583816749999067298,
   "auto_setup_logs": false,
-  "auto_send_streamer_card": false,
-  "security_punishment": "strip_roles",
   "security_action_limit": 4,
   "security_window_seconds": 10,
-  "mute_minutes": 30,
   "escalate_to_ban_after": 0,
-  "target_tag": "dee",
-  "ticket_stage_hours": 24,
   "bad_words": [],
   "staff_role_ids": [],
   "streamer_card_button_label": "",
@@ -63,10 +55,5 @@
   "ticket_card_target_channel_id": null,
   "streamer_card_channel_id": null,
   "streamer_card_target_channel_id": null,
-  "accounts_channel_id": null,
-  "banner_image_url": "",
-  "accounts_banner_url": "",
-  "streamer_card_image_url": "",
-  "ticket_panel_banner_url": "",
-  "ticket_open_banner_url": ""
+  "accounts_channel_id": null
 }
