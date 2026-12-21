@@ -1,15 +1,36 @@
 {
   "ok": true,
-  "updated_at": 1797829585952,
-  "open": [
+  "updated_at": 1797829722325,
+  "open": [],
+  "closed": [
+    {
+      "channel_id": "1584005507339784432",
+      "ticket_code": "iss-0039",
+      "ticket_type": "لطلب خدمة او حل مشكلة",
+      "owner_id": 415330406884311050,
+      "owner_name": "BoaRdnG | بوردنق",
+      "close_outcome": "استفسار فقط",
+      "closed_at_ts": 1797726970,
+      "messages": []
+    },
+    {
+      "channel_id": "1584006596365652101",
+      "ticket_code": "pkg-0040",
+      "ticket_type": "لشراء باقة",
+      "owner_id": 415330406884311050,
+      "owner_name": "BoaRdnG | بوردنق",
+      "close_outcome": "استفسار فقط",
+      "closed_at_ts": 1797727030,
+      "messages": []
+    },
     {
       "channel_id": "1584266372232388659",
       "ticket_code": "iss-0041",
       "ticket_type": "لطلب خدمة او حل مشكلة",
       "owner_id": 415330406884311050,
       "owner_name": "BoaRdnG | بوردنق",
-      "claimed_by": 775891610621706281,
-      "opened_ts": 1797788937,
+      "close_outcome": "استفسار فقط (لوحة)",
+      "closed_at_ts": 1797829722,
       "messages": [
         {
           "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
@@ -40,30 +61,33 @@
           "author": "4",
           "content": "<:star:1578885623022882837> <:star:1578885623022882837> <:star:1578885623022882837> <:star:1578885623022882837>",
           "timestamp": 1797809614021
+        },
+        {
+          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
+          "content": "🛡️ **رد الإدارة (من اللوحة):**\nتست",
+          "timestamp": 1797829678031
+        },
+        {
+          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
+          "content": "🛡️ **رد الإدارة (من اللوحة):**\nتست",
+          "timestamp": 1797829688496
+        },
+        {
+          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
+          "content": "✅ تم استلام التذكرة من لوحة التحكم بواسطة <@1163057043670839307>.",
+          "timestamp": 1797829688683
+        },
+        {
+          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
+          "content": "🛡️ **رد الإدارة (من اللوحة):**\nتست",
+          "timestamp": 1797829719469
+        },
+        {
+          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
+          "content": "✅ تم استلام التذكرة من لوحة التحكم بواسطة <@1163057043670839307>.",
+          "timestamp": 1797829720451
         }
       ]
-    }
-  ],
-  "closed": [
-    {
-      "channel_id": "1584005507339784432",
-      "ticket_code": "iss-0039",
-      "ticket_type": "لطلب خدمة او حل مشكلة",
-      "owner_id": 415330406884311050,
-      "owner_name": "BoaRdnG | بوردنق",
-      "close_outcome": "استفسار فقط",
-      "closed_at_ts": 1797726970,
-      "messages": []
-    },
-    {
-      "channel_id": "1584006596365652101",
-      "ticket_code": "pkg-0040",
-      "ticket_type": "لشراء باقة",
-      "owner_id": 415330406884311050,
-      "owner_name": "BoaRdnG | بوردنق",
-      "close_outcome": "استفسار فقط",
-      "closed_at_ts": 1797727030,
-      "messages": []
     }
   ]
 }
