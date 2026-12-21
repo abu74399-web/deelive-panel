@@ -17,7 +17,15 @@
       "updated_at": 1797796036385
     }
   ],
-  "pending_ticket_actions": [],
+  "pending_ticket_actions": [
+    {
+      "id": "act_1797829673189",
+      "channel_id": "1584266372232388659",
+      "action": "reply",
+      "text": "تست",
+      "created_at": 1797829673189
+    }
+  ],
   "security_enabled": false,
   "chat_filter_enabled": false,
   "enforce_rules_gate": false,
