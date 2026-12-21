@@ -1,4 +1,17 @@
 {
+  "security_enabled": false,
+  "security_punishment": "strip_roles",
+  "chat_filter_enabled": false,
+  "mute_minutes": 30,
+  "enforce_rules_gate": false,
+  "auto_send_streamer_card": false,
+  "target_tag": "dee",
+  "ticket_stage_hours": 24,
+  "banner_image_url": "",
+  "accounts_banner_url": "",
+  "streamer_card_image_url": "",
+  "ticket_panel_banner_url": "",
+  "ticket_open_banner_url": "",
   "custom_panels": [
     {
       "id": "panel_1797795941332",
@@ -17,28 +30,6 @@
       "updated_at": 1797829813084
     }
   ],
-  "pending_ticket_actions": [
-    {
-      "id": "act_1797829768965",
-      "channel_id": "1584266372232388659",
-      "action": "reopen",
-      "text": "",
-      "created_at": 1797829768965
-    }
-  ],
-  "security_enabled": false,
-  "security_punishment": "strip_roles",
-  "chat_filter_enabled": false,
-  "mute_minutes": 30,
-  "enforce_rules_gate": false,
-  "auto_send_streamer_card": false,
-  "target_tag": "dee",
-  "ticket_stage_hours": 24,
-  "banner_image_url": "",
-  "accounts_banner_url": "",
-  "streamer_card_image_url": "",
-  "ticket_panel_banner_url": "",
-  "ticket_open_banner_url": "",
   "panel_channel_id": 1578275126636585000,
   "panel_message_id": 1583816749999067400,
   "auto_setup_logs": false,
