@@ -346,6 +346,7 @@
 
     let currentConfig = { custom_panels: [], pending_ticket_actions: [] };
     let ticketsData = { open: [], closed: [] };
+    let lastTicketsError = "";
     let selectedTicketId = null;
     let isSaving = false;
     let autoRefreshTimer = null;
@@ -509,6 +510,8 @@
 
     function fillFormFromConfig(cfg) {
       currentConfig = { ...currentConfig, ...cfg };
+      if (!Array.isArray(currentConfig.custom_panels)) currentConfig.custom_panels = [];
+      if (!Array.isArray(currentConfig.pending_ticket_actions)) currentConfig.pending_ticket_actions = [];
       const setCheck = (id, val) => { const el = document.getElementById(id); if (el) el.checked = !!val; };
       const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val ?? ""; };
 
@@ -765,11 +768,15 @@
         const res = await fetch(`${rawUrl}${sep}t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         ticketsData = await res.json();
+        lastTicketsError = "";
         updateTicketStats();
         renderTicketsList();
         if (!silent) showToast("تم تحديث التذاكر");
       } catch (err) {
-        if (!silent) showToast("تعذر جلب التذاكر: " + err.message, true);
+        lastTicketsError = err.message || "تعذر الجلب";
+        updateTicketStats();
+        renderTicketsList();
+        if (!silent) showToast("تعذر جلب التذاكر: " + lastTicketsError, true);
       }
     }
 
@@ -799,7 +806,11 @@
       ) : items;
 
       const box = document.getElementById("ticketsList");
-      if (!filtered.length) { box.innerHTML = '<p style="color:var(--muted);">لا توجد تذاكر مطابقة.</p>'; return; }
+      if (!filtered.length) {
+        const errHint = lastTicketsError ? `<div style="color:#ff8b7d; font-size:0.85rem; margin-top:6px;">سبب عدم الجلب: ${escapeHtml(lastTicketsError)}</div>` : "";
+        box.innerHTML = `<p style="color:var(--muted);">لا توجد تذاكر مطابقة.</p>${errHint}`;
+        return;
+      }
       box.innerHTML = filtered.map(t => `
         <div class="ticket-card ${selectedTicketId === t.channel_id ? "active" : ""}" onclick="selectTicket('${escapeHtml(t.channel_id)}', '${t.state}')">
           <strong>${t.state === "open" ? "🟢" : "🔒"} ${escapeHtml(t.ticket_code)}</strong>
