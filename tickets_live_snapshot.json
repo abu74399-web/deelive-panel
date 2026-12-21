@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "updated_at": 1797829585952,
+  "open": [
+    {
+      "channel_id": "1584266372232388659",
+      "ticket_code": "iss-0041",
+      "ticket_type": "لطلب خدمة او حل مشكلة",
+      "owner_id": 415330406884311050,
+      "owner_name": "BoaRdnG | بوردنق",
+      "claimed_by": 775891610621706281,
+      "opened_ts": 1797788937,
+      "messages": [
+        {
+          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
+          "content": "<@415330406884311050> <@&1575951197188399241>",
+          "timestamp": 1797788937805
+        },
+        {
+          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
+          "content": "✅ تم الاستلام بواسطة <@775891610621706281>.",
+          "timestamp": 1797795359914
+        },
+        {
+          "author": "4",
+          "content": "تفضل اخوي بوردنق وش ودك اخدمك فيه",
+          "timestamp": 1797795388148
+        },
+        {
+          "author": "BoaRdnG | بوردنق",
+          "content": "😅 تست ي مشرفتنا العزيزه",
+          "timestamp": 1797795852096
+        },
+        {
+          "author": "BoaRdnG | بوردنق",
+          "content": "🫡",
+          "timestamp": 1797795929528
+        },
+        {
+          "author": "4",
+          "content": "<:star:1578885623022882837> <:star:1578885623022882837> <:star:1578885623022882837> <:star:1578885623022882837>",
+          "timestamp": 1797809614021
+        }
+      ]
+    }
+  ],
+  "closed": [
+    {
+      "channel_id": "1584005507339784432",
+      "ticket_code": "iss-0039",
+      "ticket_type": "لطلب خدمة او حل مشكلة",
+      "owner_id": 415330406884311050,
+      "owner_name": "BoaRdnG | بوردنق",
+      "close_outcome": "استفسار فقط",
+      "closed_at_ts": 1797726970,
+      "messages": []
+    },
+    {
+      "channel_id": "1584006596365652101",
+      "ticket_code": "pkg-0040",
+      "ticket_type": "لشراء باقة",
+      "owner_id": 415330406884311050,
+      "owner_name": "BoaRdnG | بوردنق",
+      "close_outcome": "استفسار فقط",
+      "closed_at_ts": 1797727030,
+      "messages": []
+    }
+  ]
+}
