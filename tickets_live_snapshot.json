@@ -1,7 +1,24 @@
 {
   "ok": true,
-  "updated_at": 1797829736465,
-  "open": [],
+  "updated_at": 1797829963658,
+  "open": [
+    {
+      "channel_id": "1584438442761261058",
+      "ticket_code": "pkg-0042",
+      "ticket_type": "لشراء باقة",
+      "owner_id": 1163057043670839307,
+      "owner_name": "dee",
+      "claimed_by": null,
+      "opened_ts": 1797829962,
+      "messages": [
+        {
+          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
+          "content": "<@1163057043670839307> <@&1575951197188399241>",
+          "timestamp": 1797829963086
+        }
+      ]
+    }
+  ],
   "closed": [
     {
       "channel_id": "1584005507339784432",
