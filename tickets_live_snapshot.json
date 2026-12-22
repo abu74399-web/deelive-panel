@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": 1797967530348,
+  "updated_at": 1797969215172,
   "open": [
     {
       "channel_id": "1584871103921397902",
@@ -54,7 +54,7 @@
       "ticket_type": "لطلب خدمة او حل مشكلة",
       "owner_id": 1271075777395429480,
       "owner_name": "عبدالعزيز الغامدي",
-      "claimed_by": null,
+      "claimed_by": 415330406884311050,
       "opened_ts": 1797967528,
       "package_name": null,
       "platform_name": null,
@@ -66,6 +66,11 @@
           "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
           "content": "<@1271075777395429480> <@&1575951197188399241>",
           "timestamp": 1797967529529
+        },
+        {
+          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
+          "content": "✅ تم الاستلام بواسطة <@415330406884311050>.",
+          "timestamp": 1797969214625
         }
       ]
     }
