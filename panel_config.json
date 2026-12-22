@@ -80,6 +80,13 @@
       "action": "reopen",
       "text": "",
       "created_at": 1797934126717
+    },
+    {
+      "id": "act_1797937978440",
+      "channel_id": "1584891276803964938",
+      "action": "claim",
+      "text": "",
+      "created_at": 1797937978440
     }
   ],
   "security_enabled": false,
