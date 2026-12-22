@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": 1797942822627,
+  "updated_at": 1797943533952,
   "open": [
     {
       "channel_id": "1584870192679489607",
@@ -16,11 +16,6 @@
       "service_targets": null,
       "issue_details": null,
       "messages": [
-        {
-          "author": "عبدالعزيز الغامدي",
-          "content": "الله يحيك",
-          "timestamp": 1797933040168
-        },
         {
           "author": "عبدالعزيز الغامدي",
           "content": "بالانتضار",
@@ -215,6 +210,11 @@
           "author": "عبدالعزيز الغامدي",
           "content": "ارجعي عند اختيار المايكات بالتطبيق",
           "timestamp": 1797942822195
+        },
+        {
+          "author": "dee",
+          "content": "321264560",
+          "timestamp": 1797943533594
         }
       ]
     },
