@@ -1,17 +1,4 @@
 {
-  "security_enabled": false,
-  "security_punishment": "strip_roles",
-  "chat_filter_enabled": false,
-  "mute_minutes": 30,
-  "enforce_rules_gate": false,
-  "auto_send_streamer_card": false,
-  "target_tag": "dee",
-  "ticket_stage_hours": 24,
-  "banner_image_url": "",
-  "accounts_banner_url": "",
-  "streamer_card_image_url": "",
-  "ticket_panel_banner_url": "",
-  "ticket_open_banner_url": "",
   "custom_panels": [
     {
       "id": "panel_1797795941332",
@@ -93,8 +80,42 @@
       "action": "reopen",
       "text": "",
       "created_at": 1797934126717
+    },
+    {
+      "id": "act_1797937978440",
+      "channel_id": "1584891276803964938",
+      "action": "claim",
+      "text": "",
+      "created_at": 1797937978440
+    },
+    {
+      "id": "act_1797938289329",
+      "channel_id": "1584891276803964938",
+      "action": "reply",
+      "text": "اخبارك ي بوردنق",
+      "created_at": 1797938289329
+    },
+    {
+      "id": "act_1797938299450",
+      "channel_id": "1584891276803964938",
+      "action": "reply",
+      "text": "@415330406884311050",
+      "created_at": 1797938299450
     }
   ],
+  "security_enabled": false,
+  "security_punishment": "strip_roles",
+  "chat_filter_enabled": false,
+  "mute_minutes": 30,
+  "enforce_rules_gate": false,
+  "auto_send_streamer_card": false,
+  "target_tag": "dee",
+  "ticket_stage_hours": 24,
+  "banner_image_url": "",
+  "accounts_banner_url": "",
+  "streamer_card_image_url": "",
+  "ticket_panel_banner_url": "",
+  "ticket_open_banner_url": "",
   "panel_channel_id": 1578275126636585000,
   "panel_message_id": 1583816749999067400,
   "auto_setup_logs": false,
