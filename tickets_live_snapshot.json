@@ -1,21 +1,109 @@
 {
   "ok": true,
-  "updated_at": 1797943533952,
+  "updated_at": 1797943994760,
   "open": [
+    {
+      "channel_id": "1584871103921397902",
+      "ticket_code": "pkg-0044",
+      "ticket_type": "لشراء باقة",
+      "owner_id": 1373030262312796225,
+      "owner_name": "L 7 N",
+      "claimed_by": 415330406884311050,
+      "opened_ts": 1797933116,
+      "package_name": "باقة 30$",
+      "platform_name": "تيك توك",
+      "stream_mode": "طول",
+      "service_targets": null,
+      "issue_details": null,
+      "messages": [
+        {
+          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
+          "content": "<@1373030262312796225> <@&1575951197188399241>",
+          "timestamp": 1797933117089
+        },
+        {
+          "author": "BoaRdnG | بوردنق",
+          "content": "حياك الله اخوي <@1373030262312796225> \nبيتم خدمتك بأقرب وقت \nياليت تذكر تفاصيل الباقه لانك ما اخترت اي خيار عند فتح التذكره",
+          "timestamp": 1797933279273
+        },
+        {
+          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
+          "content": "✅ تم الاستلام بواسطة <@415330406884311050>.",
+          "timestamp": 1797934020394
+        }
+      ]
+    },
+    {
+      "channel_id": "1584891276803964938",
+      "ticket_code": "pkg-0046",
+      "ticket_type": "لشراء باقة",
+      "owner_id": 415330406884311050,
+      "owner_name": "BoaRdnG | بوردنق",
+      "claimed_by": 1163057043670839307,
+      "opened_ts": 1797937926,
+      "package_name": "باقة 50$",
+      "platform_name": "تيك توك",
+      "stream_mode": "كلاهما",
+      "service_targets": null,
+      "issue_details": null,
+      "messages": []
+    }
+  ],
+  "closed": [
+    {
+      "channel_id": "1584005507339784432",
+      "ticket_code": "iss-0039",
+      "ticket_type": "لطلب خدمة او حل مشكلة",
+      "owner_id": 415330406884311050,
+      "owner_name": "BoaRdnG | بوردنق",
+      "close_outcome": "استفسار فقط",
+      "closed_at_ts": 1797726970,
+      "messages": []
+    },
+    {
+      "channel_id": "1584006596365652101",
+      "ticket_code": "pkg-0040",
+      "ticket_type": "لشراء باقة",
+      "owner_id": 415330406884311050,
+      "owner_name": "BoaRdnG | بوردنق",
+      "close_outcome": "استفسار فقط",
+      "closed_at_ts": 1797727030,
+      "messages": []
+    },
     {
       "channel_id": "1584870192679489607",
       "ticket_code": "pkg-0043",
       "ticket_type": "لشراء باقة",
       "owner_id": 1271075777395429480,
       "owner_name": "عبدالعزيز الغامدي",
-      "claimed_by": 415330406884311050,
-      "opened_ts": 1797932899,
-      "package_name": "باقة 50$",
-      "platform_name": "تيك توك",
-      "stream_mode": "طول",
-      "service_targets": null,
-      "issue_details": null,
+      "close_outcome": "تم الشراء",
+      "closed_at_ts": 1797943994,
       "messages": [
+        {
+          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
+          "content": "<@1271075777395429480> <@&1575951197188399241>",
+          "timestamp": 1797932899756
+        },
+        {
+          "author": "عبدالعزيز الغامدي",
+          "content": "سلام وعليكم",
+          "timestamp": 1797932913233
+        },
+        {
+          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
+          "content": "✅ تم الاستلام بواسطة <@415330406884311050>.",
+          "timestamp": 1797932944351
+        },
+        {
+          "author": "BoaRdnG | بوردنق",
+          "content": "حياك الله اخوي <@1271075777395429480>  \nبيتم الرد عليك وخدمتك بأٌقرب وقت ان شاء الله",
+          "timestamp": 1797932977561
+        },
+        {
+          "author": "عبدالعزيز الغامدي",
+          "content": "الله يحيك",
+          "timestamp": 1797933040168
+        },
         {
           "author": "عبدالعزيز الغامدي",
           "content": "بالانتضار",
@@ -217,74 +305,6 @@
           "timestamp": 1797943533594
         }
       ]
-    },
-    {
-      "channel_id": "1584871103921397902",
-      "ticket_code": "pkg-0044",
-      "ticket_type": "لشراء باقة",
-      "owner_id": 1373030262312796225,
-      "owner_name": "L 7 N",
-      "claimed_by": 415330406884311050,
-      "opened_ts": 1797933116,
-      "package_name": "باقة 30$",
-      "platform_name": "تيك توك",
-      "stream_mode": "طول",
-      "service_targets": null,
-      "issue_details": null,
-      "messages": [
-        {
-          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
-          "content": "<@1373030262312796225> <@&1575951197188399241>",
-          "timestamp": 1797933117089
-        },
-        {
-          "author": "BoaRdnG | بوردنق",
-          "content": "حياك الله اخوي <@1373030262312796225> \nبيتم خدمتك بأقرب وقت \nياليت تذكر تفاصيل الباقه لانك ما اخترت اي خيار عند فتح التذكره",
-          "timestamp": 1797933279273
-        },
-        {
-          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
-          "content": "✅ تم الاستلام بواسطة <@415330406884311050>.",
-          "timestamp": 1797934020394
-        }
-      ]
-    },
-    {
-      "channel_id": "1584891276803964938",
-      "ticket_code": "pkg-0046",
-      "ticket_type": "لشراء باقة",
-      "owner_id": 415330406884311050,
-      "owner_name": "BoaRdnG | بوردنق",
-      "claimed_by": 1163057043670839307,
-      "opened_ts": 1797937926,
-      "package_name": "باقة 50$",
-      "platform_name": "تيك توك",
-      "stream_mode": "كلاهما",
-      "service_targets": null,
-      "issue_details": null,
-      "messages": []
-    }
-  ],
-  "closed": [
-    {
-      "channel_id": "1584005507339784432",
-      "ticket_code": "iss-0039",
-      "ticket_type": "لطلب خدمة او حل مشكلة",
-      "owner_id": 415330406884311050,
-      "owner_name": "BoaRdnG | بوردنق",
-      "close_outcome": "استفسار فقط",
-      "closed_at_ts": 1797726970,
-      "messages": []
-    },
-    {
-      "channel_id": "1584006596365652101",
-      "ticket_code": "pkg-0040",
-      "ticket_type": "لشراء باقة",
-      "owner_id": 415330406884311050,
-      "owner_name": "BoaRdnG | بوردنق",
-      "close_outcome": "استفسار فقط",
-      "closed_at_ts": 1797727030,
-      "messages": []
     }
   ]
 }
