@@ -1,7 +1,24 @@
 {
   "ok": true,
-  "updated_at": 1797830551020,
-  "open": [],
+  "updated_at": 1797932900318,
+  "open": [
+    {
+      "channel_id": "1584870192679489607",
+      "ticket_code": "pkg-0043",
+      "ticket_type": "لشراء باقة",
+      "owner_id": 1271075777395429480,
+      "owner_name": "عبدالعزيز الغامدي",
+      "claimed_by": null,
+      "opened_ts": 1797932899,
+      "messages": [
+        {
+          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
+          "content": "<@1271075777395429480> <@&1575951197188399241>",
+          "timestamp": 1797932899756
+        }
+      ]
+    }
+  ],
   "closed": [
     {
       "channel_id": "1584005507339784432",
