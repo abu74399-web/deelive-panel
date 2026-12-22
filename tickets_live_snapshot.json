@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": 1797947759550,
+  "updated_at": 1797967530348,
   "open": [
     {
       "channel_id": "1584871103921397902",
@@ -47,6 +47,27 @@
       "service_targets": null,
       "issue_details": null,
       "messages": []
+    },
+    {
+      "channel_id": "1585015439283454164",
+      "ticket_code": "iss-0049",
+      "ticket_type": "لطلب خدمة او حل مشكلة",
+      "owner_id": 1271075777395429480,
+      "owner_name": "عبدالعزيز الغامدي",
+      "claimed_by": null,
+      "opened_ts": 1797967528,
+      "package_name": null,
+      "platform_name": null,
+      "stream_mode": null,
+      "service_targets": "تيك توك",
+      "issue_details": "حذفت الصورة المتحركه من عندي بالغلط بالله ارسليها",
+      "messages": [
+        {
+          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
+          "content": "<@1271075777395429480> <@&1575951197188399241>",
+          "timestamp": 1797967529529
+        }
+      ]
     }
   ],
   "closed": [
