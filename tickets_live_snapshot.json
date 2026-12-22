@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": 1797938431633,
+  "updated_at": 1797938781300,
   "open": [
     {
       "channel_id": "1584870192679489607",
@@ -10,6 +10,11 @@
       "owner_name": "عبدالعزيز الغامدي",
       "claimed_by": 415330406884311050,
       "opened_ts": 1797932899,
+      "package_name": "باقة 50$",
+      "platform_name": "تيك توك",
+      "stream_mode": "طول",
+      "service_targets": null,
+      "issue_details": null,
       "messages": [
         {
           "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
@@ -205,6 +210,11 @@
           "author": "dee",
           "content": "[مرفق/بطاقة]",
           "timestamp": 1797938430921
+        },
+        {
+          "author": "عبدالعزيز الغامدي",
+          "content": "fam36044@gmail.com",
+          "timestamp": 1797938624373
         }
       ]
     },
@@ -216,6 +226,11 @@
       "owner_name": "L 7 N",
       "claimed_by": 415330406884311050,
       "opened_ts": 1797933116,
+      "package_name": "باقة 30$",
+      "platform_name": "تيك توك",
+      "stream_mode": "طول",
+      "service_targets": null,
+      "issue_details": null,
       "messages": [
         {
           "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
@@ -242,43 +257,12 @@
       "owner_name": "BoaRdnG | بوردنق",
       "claimed_by": 1163057043670839307,
       "opened_ts": 1797937926,
-      "messages": [
-        {
-          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
-          "content": "<@415330406884311050> <@&1575951197188399241>",
-          "timestamp": 1797937926870
-        },
-        {
-          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
-          "content": "✅ تم استلام التذكرة من لوحة التحكم بواسطة <@1163057043670839307>.",
-          "timestamp": 1797937989805
-        },
-        {
-          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
-          "content": "✅ تم استلام التذكرة من لوحة التحكم بواسطة <@1163057043670839307>.",
-          "timestamp": 1797938293876
-        },
-        {
-          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
-          "content": "🛡️ **رد الإدارة (من اللوحة):**\nاخبارك ي بوردنق",
-          "timestamp": 1797938294071
-        },
-        {
-          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
-          "content": "✅ تم استلام التذكرة من لوحة التحكم بواسطة <@1163057043670839307>.",
-          "timestamp": 1797938306076
-        },
-        {
-          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
-          "content": "🛡️ **رد الإدارة (من اللوحة):**\nاخبارك ي بوردنق",
-          "timestamp": 1797938306279
-        },
-        {
-          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
-          "content": "🛡️ **رد الإدارة (من اللوحة):**\n@415330406884311050",
-          "timestamp": 1797938306599
-        }
-      ]
+      "package_name": "باقة 50$",
+      "platform_name": "تيك توك",
+      "stream_mode": "كلاهما",
+      "service_targets": null,
+      "issue_details": null,
+      "messages": []
     }
   ],
   "closed": [
