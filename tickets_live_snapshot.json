@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": 1797947682049,
+  "updated_at": 1797947716713,
   "open": [
     {
       "channel_id": "1584871103921397902",
@@ -47,6 +47,27 @@
       "service_targets": null,
       "issue_details": null,
       "messages": []
+    },
+    {
+      "channel_id": "1584932334019281047",
+      "ticket_code": "iss-0048",
+      "ticket_type": "لطلب خدمة او حل مشكلة",
+      "owner_id": 415330406884311050,
+      "owner_name": "BoaRdnG | بوردنق",
+      "claimed_by": null,
+      "opened_ts": 1797947714,
+      "package_name": null,
+      "platform_name": null,
+      "stream_mode": null,
+      "service_targets": "OBS",
+      "issue_details": "صيصي",
+      "messages": [
+        {
+          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
+          "content": "<@415330406884311050> <@&1575951197188399241>",
+          "timestamp": 1797947715965
+        }
+      ]
     }
   ],
   "closed": [
