@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": 1797939854640,
+  "updated_at": 1797942710525,
   "open": [
     {
       "channel_id": "1584870192679489607",
@@ -16,11 +16,6 @@
       "service_targets": null,
       "issue_details": null,
       "messages": [
-        {
-          "author": "عبدالعزيز الغامدي",
-          "content": "سلام وعليكم",
-          "timestamp": 1797932913233
-        },
         {
           "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
           "content": "✅ تم الاستلام بواسطة <@415330406884311050>.",
@@ -215,6 +210,11 @@
           "author": "dee",
           "content": "201300022",
           "timestamp": 1797939853918
+        },
+        {
+          "author": "عبدالعزيز الغامدي",
+          "content": "hghhh",
+          "timestamp": 1797942710159
         }
       ]
     },
