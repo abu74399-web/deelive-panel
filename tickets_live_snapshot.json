@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": 1797938781300,
+  "updated_at": 1797938811417,
   "open": [
     {
       "channel_id": "1584870192679489607",
@@ -263,6 +263,27 @@
       "service_targets": null,
       "issue_details": null,
       "messages": []
+    },
+    {
+      "channel_id": "1584894981418524772",
+      "ticket_code": "pkg-0047",
+      "ticket_type": "لشراء باقة",
+      "owner_id": 415330406884311050,
+      "owner_name": "BoaRdnG | بوردنق",
+      "claimed_by": null,
+      "opened_ts": 1797938809,
+      "package_name": "باقة 50$",
+      "platform_name": "تيك توك",
+      "stream_mode": "كلاهما",
+      "service_targets": null,
+      "issue_details": null,
+      "messages": [
+        {
+          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
+          "content": "<@415330406884311050> <@&1575951197188399241>",
+          "timestamp": 1797938810163
+        }
+      ]
     }
   ],
   "closed": [
