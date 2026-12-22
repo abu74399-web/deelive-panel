@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": 1797934002584,
+  "updated_at": 1797934009540,
   "open": [
     {
       "channel_id": "1584870192679489607",
@@ -135,22 +135,6 @@
       "close_outcome": "استفسار فقط",
       "closed_at_ts": 1797727030,
       "messages": []
-    },
-    {
-      "channel_id": "1584874781986004992",
-      "ticket_code": "pkg-0045",
-      "ticket_type": "لشراء باقة",
-      "owner_id": 415330406884311050,
-      "owner_name": "BoaRdnG | بوردنق",
-      "close_outcome": "استفسار فقط",
-      "closed_at_ts": 1797934001,
-      "messages": [
-        {
-          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
-          "content": "<@415330406884311050> <@&1575951197188399241>",
-          "timestamp": 1797933993934
-        }
-      ]
     }
   ]
 }
