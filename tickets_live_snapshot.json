@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": 1798054257443,
+  "updated_at": 1798054259636,
   "open": [
     {
       "channel_id": "1584871103921397902",
@@ -69,72 +69,6 @@
       "close_outcome": "استفسار فقط",
       "closed_at_ts": 1797727030,
       "messages": []
-    },
-    {
-      "channel_id": "1585376813868392579",
-      "ticket_code": "des-0052",
-      "ticket_type": "لطلب تعديل الجودة او أديت",
-      "owner_id": 1114650471672582266,
-      "owner_name": "c2",
-      "close_outcome": "تم الشراء",
-      "closed_at_ts": 1798054257,
-      "messages": [
-        {
-          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
-          "content": "<@1114650471672582266> <@&1575951197188399241>",
-          "timestamp": 1798053687943
-        },
-        {
-          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
-          "content": "✅ تم الاستلام بواسطة <@1163057043670839307>.",
-          "timestamp": 1798053861897
-        },
-        {
-          "author": "dee",
-          "content": "الان برسلها لك .. لا تنسى التقييم يهمنا <:star:1578885623022882837>",
-          "timestamp": 1798053983817
-        },
-        {
-          "author": "c2",
-          "content": "وين حصل",
-          "timestamp": 1798054052337
-        },
-        {
-          "author": "c2",
-          "content": "تقيم",
-          "timestamp": 1798054054135
-        },
-        {
-          "author": "dee",
-          "content": "بالتذكرة بالخاص تجيك",
-          "timestamp": 1798054070905
-        },
-        {
-          "author": "Deeéeep",
-          "content": "[مرفق/بطاقة]",
-          "timestamp": 1798054144609
-        },
-        {
-          "author": "Deeéeep",
-          "content": "<@1114650471672582266> سم",
-          "timestamp": 1798054150499
-        },
-        {
-          "author": "c2",
-          "content": "شكرا",
-          "timestamp": 1798054192870
-        },
-        {
-          "author": "c2",
-          "content": "أطلق متجر قسم بالله",
-          "timestamp": 1798054216136
-        },
-        {
-          "author": "dee",
-          "content": "الله يرفع قدرك يارب ويسعدك 🩶",
-          "timestamp": 1798054226811
-        }
-      ]
     }
   ]
 }
