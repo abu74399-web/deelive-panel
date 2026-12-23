@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": 1798054259636,
+  "updated_at": 1798054548238,
   "open": [
     {
       "channel_id": "1584871103921397902",
@@ -47,6 +47,27 @@
       "service_targets": null,
       "issue_details": null,
       "messages": []
+    },
+    {
+      "channel_id": "1585380420390748181",
+      "ticket_code": "des-0052",
+      "ticket_type": "لطلب تعديل الجودة او أديت",
+      "owner_id": 1114650471672582266,
+      "owner_name": "c2",
+      "claimed_by": 1163057043670839307,
+      "opened_ts": 1798054547,
+      "package_name": null,
+      "platform_name": null,
+      "stream_mode": null,
+      "service_targets": null,
+      "issue_details": null,
+      "messages": [
+        {
+          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
+          "content": "<@1114650471672582266>",
+          "timestamp": 1798054547536
+        }
+      ]
     }
   ],
   "closed": [
