@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": 1798055291781,
+  "updated_at": 1798055313688,
   "open": [
     {
       "channel_id": "1584871103921397902",
@@ -72,23 +72,6 @@
       "close_outcome": "استفسار فقط",
       "closed_at_ts": 1797727030,
       "messages": []
-    },
-    {
-      "channel_id": "1585383488628981840",
-      "ticket_code": "des-0053",
-      "ticket_type": "لطلب تعديل الجودة او أديت",
-      "owner_id": 415330406884311050,
-      "owner_name": "BoaRdnG | بوردنق",
-      "close_outcome": "استفسار فقط",
-      "closed_at_ts": 1798055291,
-      "messages": [
-        {
-          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
-          "content": "<@415330406884311050>",
-          "attachments": [],
-          "timestamp": 1798055279674
-        }
-      ]
     }
   ]
 }
