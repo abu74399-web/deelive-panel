@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": 1798024441501,
+  "updated_at": 1798024450669,
   "open": [
     {
       "channel_id": "1584871103921397902",
@@ -47,6 +47,28 @@
       "service_targets": null,
       "issue_details": null,
       "messages": []
+    }
+  ],
+  "closed": [
+    {
+      "channel_id": "1584005507339784432",
+      "ticket_code": "iss-0039",
+      "ticket_type": "لطلب خدمة او حل مشكلة",
+      "owner_id": 415330406884311050,
+      "owner_name": "BoaRdnG | بوردنق",
+      "close_outcome": "استفسار فقط",
+      "closed_at_ts": 1797726970,
+      "messages": []
+    },
+    {
+      "channel_id": "1584006596365652101",
+      "ticket_code": "pkg-0040",
+      "ticket_type": "لشراء باقة",
+      "owner_id": 415330406884311050,
+      "owner_name": "BoaRdnG | بوردنق",
+      "close_outcome": "استفسار فقط",
+      "closed_at_ts": 1797727030,
+      "messages": []
     },
     {
       "channel_id": "1585015439283454164",
@@ -54,13 +76,8 @@
       "ticket_type": "لطلب خدمة او حل مشكلة",
       "owner_id": 1271075777395429480,
       "owner_name": "عبدالعزيز الغامدي",
-      "claimed_by": 415330406884311050,
-      "opened_ts": 1797967528,
-      "package_name": null,
-      "platform_name": null,
-      "stream_mode": null,
-      "service_targets": "تيك توك",
-      "issue_details": "حذفت الصورة المتحركه من عندي بالغلط بالله ارسليها",
+      "close_outcome": "استفسار فقط",
+      "closed_at_ts": 1798024450,
       "messages": [
         {
           "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
@@ -123,28 +140,6 @@
           "timestamp": 1798024441155
         }
       ]
-    }
-  ],
-  "closed": [
-    {
-      "channel_id": "1584005507339784432",
-      "ticket_code": "iss-0039",
-      "ticket_type": "لطلب خدمة او حل مشكلة",
-      "owner_id": 415330406884311050,
-      "owner_name": "BoaRdnG | بوردنق",
-      "close_outcome": "استفسار فقط",
-      "closed_at_ts": 1797726970,
-      "messages": []
-    },
-    {
-      "channel_id": "1584006596365652101",
-      "ticket_code": "pkg-0040",
-      "ticket_type": "لشراء باقة",
-      "owner_id": 415330406884311050,
-      "owner_name": "BoaRdnG | بوردنق",
-      "close_outcome": "استفسار فقط",
-      "closed_at_ts": 1797727030,
-      "messages": []
     }
   ]
 }
