@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": 1798045067249,
+  "updated_at": 1798045602537,
   "open": [
     {
       "channel_id": "1584871103921397902",
@@ -54,7 +54,7 @@
       "ticket_type": "لطلب تعديل الجودة او أديت",
       "owner_id": 1114650471672582266,
       "owner_name": "c2",
-      "claimed_by": null,
+      "claimed_by": 1163057043670839307,
       "opened_ts": 1798042560,
       "package_name": null,
       "platform_name": null,
@@ -91,6 +91,11 @@
           "author": "c2",
           "content": "[مرفق/بطاقة]",
           "timestamp": 1798045066446
+        },
+        {
+          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
+          "content": "✅ تم الاستلام بواسطة <@1163057043670839307>.",
+          "timestamp": 1798045602145
         }
       ]
     }
