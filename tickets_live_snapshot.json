@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": 1798053630234,
+  "updated_at": 1798053642149,
   "open": [
     {
       "channel_id": "1584871103921397902",
@@ -47,6 +47,28 @@
       "service_targets": null,
       "issue_details": null,
       "messages": []
+    }
+  ],
+  "closed": [
+    {
+      "channel_id": "1584005507339784432",
+      "ticket_code": "iss-0039",
+      "ticket_type": "لطلب خدمة او حل مشكلة",
+      "owner_id": 415330406884311050,
+      "owner_name": "BoaRdnG | بوردنق",
+      "close_outcome": "استفسار فقط",
+      "closed_at_ts": 1797726970,
+      "messages": []
+    },
+    {
+      "channel_id": "1584006596365652101",
+      "ticket_code": "pkg-0040",
+      "ticket_type": "لشراء باقة",
+      "owner_id": 415330406884311050,
+      "owner_name": "BoaRdnG | بوردنق",
+      "close_outcome": "استفسار فقط",
+      "closed_at_ts": 1797727030,
+      "messages": []
     },
     {
       "channel_id": "1585330145198342336",
@@ -54,13 +76,8 @@
       "ticket_type": "لطلب تعديل الجودة او أديت",
       "owner_id": 1114650471672582266,
       "owner_name": "c2",
-      "claimed_by": 1163057043670839307,
-      "opened_ts": 1798042560,
-      "package_name": null,
-      "platform_name": null,
-      "stream_mode": null,
-      "service_targets": null,
-      "issue_details": null,
+      "close_outcome": "تم الشراء",
+      "closed_at_ts": 1798053641,
       "messages": [
         {
           "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
@@ -163,28 +180,6 @@
           "timestamp": 1798053629632
         }
       ]
-    }
-  ],
-  "closed": [
-    {
-      "channel_id": "1584005507339784432",
-      "ticket_code": "iss-0039",
-      "ticket_type": "لطلب خدمة او حل مشكلة",
-      "owner_id": 415330406884311050,
-      "owner_name": "BoaRdnG | بوردنق",
-      "close_outcome": "استفسار فقط",
-      "closed_at_ts": 1797726970,
-      "messages": []
-    },
-    {
-      "channel_id": "1584006596365652101",
-      "ticket_code": "pkg-0040",
-      "ticket_type": "لشراء باقة",
-      "owner_id": 415330406884311050,
-      "owner_name": "BoaRdnG | بوردنق",
-      "close_outcome": "استفسار فقط",
-      "closed_at_ts": 1797727030,
-      "messages": []
     }
   ]
 }
