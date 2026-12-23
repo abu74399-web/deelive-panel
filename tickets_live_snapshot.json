@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": 1797994335157,
+  "updated_at": 1797994338358,
   "open": [
     {
       "channel_id": "1584871103921397902",
@@ -86,6 +86,11 @@
           "author": "dee",
           "content": "[مرفق/بطاقة]",
           "timestamp": 1797994334520
+        },
+        {
+          "author": "dee",
+          "content": "بس تفضل",
+          "timestamp": 1797994337976
         }
       ]
     }
