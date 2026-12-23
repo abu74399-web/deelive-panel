@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": 1798054146172,
+  "updated_at": 1798054150880,
   "open": [
     {
       "channel_id": "1584871103921397902",
@@ -96,6 +96,11 @@
           "author": "Deeéeep",
           "content": "[مرفق/بطاقة]",
           "timestamp": 1798054144609
+        },
+        {
+          "author": "Deeéeep",
+          "content": "<@1114650471672582266> سم",
+          "timestamp": 1798054150499
         }
       ]
     }
