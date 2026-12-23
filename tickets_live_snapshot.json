@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": 1798055236954,
+  "updated_at": 1798055239467,
   "open": [
     {
       "channel_id": "1584871103921397902",
@@ -72,75 +72,6 @@
       "close_outcome": "استفسار فقط",
       "closed_at_ts": 1797727030,
       "messages": []
-    },
-    {
-      "channel_id": "1585382976768975070",
-      "ticket_code": "des-0053",
-      "ticket_type": "لطلب تعديل الجودة او أديت",
-      "owner_id": 415330406884311050,
-      "owner_name": "BoaRdnG | بوردنق",
-      "close_outcome": "تم الشراء",
-      "closed_at_ts": 1798055236,
-      "messages": [
-        {
-          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
-          "content": "<@415330406884311050> <@&1575951197188399241>",
-          "attachments": [],
-          "timestamp": 1798055157466
-        },
-        {
-          "author": "BoaRdnG | بوردنق",
-          "content": "السلام عليكم",
-          "attachments": [],
-          "timestamp": 1798055166445
-        },
-        {
-          "author": "BoaRdnG | بوردنق",
-          "content": "[مرفق/بطاقة]",
-          "attachments": [
-            "https://cdn.discordapp.com/attachments/1585382976768975070/1585383041231094041/a1d204b4069c2815.jpg?ex=6b2d7684&is=6b2c2504&hm=03c7e6c615337096d0b6a3f4e9f87d190cdbec70bf60cf044aa270b08e6e29f6&"
-          ],
-          "timestamp": 1798055172082
-        },
-        {
-          "author": "dee",
-          "content": "هلا هلا يا ورع",
-          "attachments": [],
-          "timestamp": 1798055200666
-        },
-        {
-          "author": "dee",
-          "content": "[مرفق/بطاقة]",
-          "attachments": [
-            "https://cdn.discordapp.com/attachments/1585382976768975070/1585383204662153306/IMG_1205.png?ex=6b2d76aa&is=6b2c252a&hm=a4d7239d75ff704188c57b38516e8b947bd09813f87d83a9d3871c5d9f9b63e5&"
-          ],
-          "timestamp": 1798055211093
-        },
-        {
-          "author": "dee",
-          "content": "العالمي",
-          "attachments": [],
-          "timestamp": 1798055212129
-        },
-        {
-          "author": "BoaRdnG | بوردنق",
-          "content": "😂",
-          "attachments": [],
-          "timestamp": 1798055222417
-        },
-        {
-          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
-          "content": "✅ تم الاستلام بواسطة <@1163057043670839307>.",
-          "attachments": [],
-          "timestamp": 1798055224773
-        },
-        {
-          "author": "dee",
-          "content": "بقفل",
-          "attachments": [],
-          "timestamp": 1798055229594
-        }
-      ]
     }
   ]
 }
