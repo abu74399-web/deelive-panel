@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": 1798054071291,
+  "updated_at": 1798054146172,
   "open": [
     {
       "channel_id": "1584871103921397902",
@@ -91,6 +91,11 @@
           "author": "dee",
           "content": "بالتذكرة بالخاص تجيك",
           "timestamp": 1798054070905
+        },
+        {
+          "author": "Deeéeep",
+          "content": "[مرفق/بطاقة]",
+          "timestamp": 1798054144609
         }
       ]
     }
