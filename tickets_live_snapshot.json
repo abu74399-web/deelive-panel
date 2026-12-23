@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": 1798042996176,
+  "updated_at": 1798043001056,
   "open": [
     {
       "channel_id": "1584871103921397902",
@@ -105,22 +105,6 @@
       "close_outcome": "استفسار فقط",
       "closed_at_ts": 1797727030,
       "messages": []
-    },
-    {
-      "channel_id": "1585329933750636575",
-      "ticket_code": "des-0050",
-      "ticket_type": "لطلب تعديل الجودة او أديت",
-      "owner_id": 775891610621706281,
-      "owner_name": "4",
-      "close_outcome": "استفسار فقط",
-      "closed_at_ts": 1798042995,
-      "messages": [
-        {
-          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
-          "content": "<@775891610621706281> <@&1575951197188399241>",
-          "timestamp": 1798042511218
-        }
-      ]
     }
   ]
 }
