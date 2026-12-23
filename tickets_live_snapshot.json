@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": 1798053540542,
+  "updated_at": 1798053544728,
   "open": [
     {
       "channel_id": "1584871103921397902",
@@ -141,6 +141,11 @@
           "author": "c2",
           "content": "وصلتك",
           "timestamp": 1798053540077
+        },
+        {
+          "author": "c2",
+          "content": "[مرفق/بطاقة]",
+          "timestamp": 1798053544089
         }
       ]
     }
