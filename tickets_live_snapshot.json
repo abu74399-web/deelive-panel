@@ -1,41 +1,7 @@
 {
   "ok": true,
-  "updated_at": 1798055544144,
+  "updated_at": 1798106012101,
   "open": [
-    {
-      "channel_id": "1584871103921397902",
-      "ticket_code": "pkg-0044",
-      "ticket_type": "لشراء باقة",
-      "owner_id": 1373030262312796225,
-      "owner_name": "L 7 N",
-      "claimed_by": 415330406884311050,
-      "opened_ts": 1797933116,
-      "package_name": "باقة 30$",
-      "platform_name": "تيك توك",
-      "stream_mode": "طول",
-      "service_targets": null,
-      "issue_details": null,
-      "messages": [
-        {
-          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
-          "content": "<@1373030262312796225> <@&1575951197188399241>",
-          "attachments": [],
-          "timestamp": 1797933117089
-        },
-        {
-          "author": "BoaRdnG | بوردنق",
-          "content": "حياك الله اخوي <@1373030262312796225> \nبيتم خدمتك بأقرب وقت \nياليت تذكر تفاصيل الباقه لانك ما اخترت اي خيار عند فتح التذكره",
-          "attachments": [],
-          "timestamp": 1797933279273
-        },
-        {
-          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
-          "content": "✅ تم الاستلام بواسطة <@415330406884311050>.",
-          "attachments": [],
-          "timestamp": 1797934020394
-        }
-      ]
-    },
     {
       "channel_id": "1584891276803964938",
       "ticket_code": "pkg-0046",
