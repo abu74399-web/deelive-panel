@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": 1798237374152,
+  "updated_at": 1798238087584,
   "open": [
     {
       "channel_id": "1586147248205471885",
@@ -8,7 +8,7 @@
       "ticket_type": "لطلب خدمة او حل مشكلة",
       "owner_id": 1575295388045283361,
       "owner_name": "عبدالله بن سعد",
-      "claimed_by": null,
+      "claimed_by": 775891610621706281,
       "opened_ts": 1798237373,
       "package_name": null,
       "platform_name": null,
@@ -21,6 +21,12 @@
           "content": "<@1575295388045283361> <@&1575951197188399241>",
           "attachments": [],
           "timestamp": 1798237373531
+        },
+        {
+          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
+          "content": "✅ تم الاستلام بواسطة <@775891610621706281>.",
+          "attachments": [],
+          "timestamp": 1798238087058
         }
       ]
     }
