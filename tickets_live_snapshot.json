@@ -1,7 +1,30 @@
 {
   "ok": true,
-  "updated_at": 1798110812436,
-  "open": [],
+  "updated_at": 1798237374152,
+  "open": [
+    {
+      "channel_id": "1586147248205471885",
+      "ticket_code": "iss-0054",
+      "ticket_type": "لطلب خدمة او حل مشكلة",
+      "owner_id": 1575295388045283361,
+      "owner_name": "عبدالله بن سعد",
+      "claimed_by": null,
+      "opened_ts": 1798237373,
+      "package_name": null,
+      "platform_name": null,
+      "stream_mode": null,
+      "service_targets": "تيك توك",
+      "issue_details": "يقطع البث",
+      "messages": [
+        {
+          "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
+          "content": "<@1575295388045283361> <@&1575951197188399241>",
+          "attachments": [],
+          "timestamp": 1798237373531
+        }
+      ]
+    }
+  ],
   "closed": [
     {
       "channel_id": "1584005507339784432",
