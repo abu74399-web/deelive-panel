@@ -1,20 +1,36 @@
 {
   "ok": true,
-  "updated_at": 1798244440086,
-  "open": [
+  "updated_at": 1798246589004,
+  "open": [],
+  "closed": [
+    {
+      "channel_id": "1584005507339784432",
+      "ticket_code": "iss-0039",
+      "ticket_type": "لطلب خدمة او حل مشكلة",
+      "owner_id": 415330406884311050,
+      "owner_name": "BoaRdnG | بوردنق",
+      "close_outcome": "استفسار فقط",
+      "closed_at_ts": 1797726970,
+      "messages": []
+    },
+    {
+      "channel_id": "1584006596365652101",
+      "ticket_code": "pkg-0040",
+      "ticket_type": "لشراء باقة",
+      "owner_id": 415330406884311050,
+      "owner_name": "BoaRdnG | بوردنق",
+      "close_outcome": "استفسار فقط",
+      "closed_at_ts": 1797727030,
+      "messages": []
+    },
     {
       "channel_id": "1586147248205471885",
       "ticket_code": "iss-0054",
       "ticket_type": "لطلب خدمة او حل مشكلة",
       "owner_id": 1575295388045283361,
       "owner_name": "عبدالله بن سعد",
-      "claimed_by": 775891610621706281,
-      "opened_ts": 1798237373,
-      "package_name": null,
-      "platform_name": null,
-      "stream_mode": null,
-      "service_targets": "تيك توك",
-      "issue_details": "يقطع البث",
+      "close_outcome": "استفسار فقط",
+      "closed_at_ts": 1798246588,
       "messages": [
         {
           "author": "𝐓𝐢𝐜𝐤𝐞𝐭 dee",
@@ -47,28 +63,6 @@
           "timestamp": 1798244439791
         }
       ]
-    }
-  ],
-  "closed": [
-    {
-      "channel_id": "1584005507339784432",
-      "ticket_code": "iss-0039",
-      "ticket_type": "لطلب خدمة او حل مشكلة",
-      "owner_id": 415330406884311050,
-      "owner_name": "BoaRdnG | بوردنق",
-      "close_outcome": "استفسار فقط",
-      "closed_at_ts": 1797726970,
-      "messages": []
-    },
-    {
-      "channel_id": "1584006596365652101",
-      "ticket_code": "pkg-0040",
-      "ticket_type": "لشراء باقة",
-      "owner_id": 415330406884311050,
-      "owner_name": "BoaRdnG | بوردنق",
-      "close_outcome": "استفسار فقط",
-      "closed_at_ts": 1797727030,
-      "messages": []
     }
   ]
 }
