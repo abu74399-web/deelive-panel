@@ -1,4 +1,17 @@
 {
+  "custom_panels": [
+    {
+      "id": "panel_1798501445359",
+      "message_id": "",
+      "title": "",
+      "channel_id": "1575951198027251787",
+      "image_url": "https://cdn.discordapp.com/attachments/1038796725734879294/1587254753635737640/A4F3BB21-8677-4FCF-978E-0C7A15E93177.png?ex=6b3445af&is=6b32f42f&hm=93ba79e365419932ed954b4b0742a262a5415bafc50af509c6137bca3594a08a&",
+      "text": "",
+      "buttons": [],
+      "updated_at": 1798501591440
+    }
+  ],
+  "pending_ticket_actions": [],
   "security_enabled": false,
   "security_punishment": "strip_roles",
   "chat_filter_enabled": false,
@@ -12,18 +25,6 @@
   "streamer_card_image_url": "",
   "ticket_panel_banner_url": "",
   "ticket_open_banner_url": "",
-  "custom_panels": [
-    {
-      "id": "panel_1798501445359",
-      "message_id": "1587255263579209789",
-      "title": "",
-      "channel_id": "1584238059749122180",
-      "image_url": "https://cdn.discordapp.com/attachments/1038796725734879294/1587254753635737640/A4F3BB21-8677-4FCF-978E-0C7A15E93177.png?ex=6b3445af&is=6b32f42f&hm=93ba79e365419932ed954b4b0742a262a5415bafc50af509c6137bca3594a08a&",
-      "text": "",
-      "buttons": [],
-      "updated_at": 1798501555145
-    }
-  ],
   "panel_channel_id": 1578275126636585000,
   "panel_message_id": 1583816749999067400,
   "auto_setup_logs": false,
