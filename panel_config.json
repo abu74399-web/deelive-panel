@@ -1,5 +1,16 @@
 {
-  "custom_panels": [],
+  "custom_panels": [
+    {
+      "id": "panel_1798501445359",
+      "message_id": "",
+      "title": "تست",
+      "channel_id": "1584238059749122180",
+      "image_url": "https://cdn.discordapp.com/attachments/1038796725734879294/1587254753635737640/A4F3BB21-8677-4FCF-978E-0C7A15E93177.png?ex=6b3445af&is=6b32f42f&hm=93ba79e365419932ed954b4b0742a262a5415bafc50af509c6137bca3594a08a&",
+      "text": "",
+      "buttons": [],
+      "updated_at": 1798501532970
+    }
+  ],
   "pending_ticket_actions": [],
   "security_enabled": false,
   "security_punishment": "strip_roles",
